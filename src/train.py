@@ -78,6 +78,8 @@ def parse_args(argv=None):
     p.add_argument("--noise-scale", type=float, default=1.0)
     p.add_argument("--init-from", default=None,
                    help="pretrained trunk checkpoint (src/pretrain_masked.py)")
+    p.add_argument("--param-weights", default="",
+                   help="per-target loss weight: csv of 19 floats or 'NaH=3,VH=3'")
     p.add_argument("--covariates", action="store_true",
                    help="feed exogenous covariates (snrg + per-spectrum stats) to the model")
     return p.parse_args(argv)
