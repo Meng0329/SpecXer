@@ -1,0 +1,16 @@
+[iter01_srsnet] model=srsnet params=0.73M n_train=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter01_srsnet] epoch   1 loss -0.0287 comp 0.3445 lr 6.67e-04 52s rss 1.32GB
+[iter01_srsnet] epoch   2 loss -0.5563 comp 0.3006 lr 1.33e-03 53s rss 1.42GB
+[iter01_srsnet] epoch   3 loss -0.6673 comp 0.2991 lr 2.00e-03 53s rss 1.42GB
+[iter01_srsnet] epoch   4 loss -0.7447 comp 0.2812 lr 1.99e-03 79s rss 1.42GB
+[iter01_srsnet] epoch   5 loss -0.8064 comp 0.2573 lr 1.97e-03 80s rss 1.42GB
+[iter01_srsnet] epoch   6 loss -0.8541 comp 0.2598 lr 1.94e-03 52s rss 1.42GB
+[iter01_srsnet] epoch   7 loss -0.8842 comp 0.2505 lr 1.89e-03 53s rss 1.42GB
+[iter01_srsnet] epoch   8 loss -0.9165 comp 0.2452 lr 1.84e-03 53s rss 1.42GB
+[iter01_srsnet] epoch   9 loss -0.9463 comp 0.2424 lr 1.77e-03 25s rss 1.42GB
+[iter01_srsnet] epoch  10 loss -0.9622 comp 0.2388 lr 1.69e-03 40s rss 1.42GB
+[iter01_srsnet] epoch  11 loss -0.9866 comp 0.2356 lr 1.60e-03 50s rss 1.42GB
+[iter01_srsnet] epoch  12 loss -1.0086 comp 0.2378 lr 1.50e-03 51s rss 1.42GB
+[iter01_srsnet] epoch  13 loss -1.0282 comp 0.2368 lr 1.40e-03 51s rss 1.42GB
+[iter01_srsnet] epoch  14 loss -1.0435 comp 0.2363 lr 1.29e-03 53s rss 1.42GB
+[iter01_srsnet] epoch  15 loss -1.0672 comp 0.2361 lr 1.18e-03 76s rss 1.42GB

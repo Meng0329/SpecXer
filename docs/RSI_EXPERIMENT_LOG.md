@@ -47,3 +47,18 @@ reproduction is faithful.
 
 Conclusion: SpecTE repro is the Stage-0 SOTA reference. Both models' uncertainty is
 over-confident on valid (std_z 1.6–1.8) — calibration is a Track B target.
+
+## Stage 1 — backbone transfer iterations
+
+**iter-01 srsnet** — soft selective patching + dynamic reassembly (patch 50/stride 25,
+candidate stride 10, 3L Transformer d=128). Hypothesis: adaptive selection of informative
+absorption-line windows beats fixed coarse patching.
+**iter-03 timexer** — patch tokens + global token cross-attending to 6 exogenous tokens
+(snrg/100, log10(1+snrg), row mean/std/max/min; train-stats standardized). Hypothesis:
+S/N-aware global context helps low-S/N regimes.
+**iter-04 sst** — long (gated dilated conv, patch 115) + short (Transformer, patch 25)
+experts with router. Hypothesis: explicit continuum/line scale division helps.
+**iter-02 timemixer** — DISCARDED (runtime): Linear mixing on 3450-length activations
+OOMs at batch 512; rescheduled with lighter config (scales (2,8), batch 256) if slots open.
+**iter-00 specte patch30** — DISCARDED (runtime): 213 s/epoch under GPU contention;
+to re-run as patch 50 when GPU is free.

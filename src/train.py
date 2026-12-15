@@ -5,6 +5,13 @@ Environment guarantees (program.md §0):
   * CPU VmRSS logged at start/epoch-peak; aborts if RSS > 8.0 GB.
   * Never touches test_flux.npy (Stage 3 has its own replay script).
 
+Track-B adaptation flags (use ONE per atomic iteration):
+  --xfe-head        hierarchical FeH + Δ[X/Fe] output parameterization
+  --artifact-gate   learnable gate + soft clip on red-end pixels 3417–3446
+  --student-t       heteroscedastic Student-t NLL (learnable ν per param)
+  --repeat-lambda   same-object consistency loss on repeat observations
+  --calib-frac      hold out a fraction of train (by object) to fit σ scaling
+
 Usage:
   python -m src.train --model specte --tag specte_base --epochs 30
 """
@@ -26,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src import data_mmap as dm
 from src import eval_harness as eh
 from src.models import build_model
+from src.models.adapters import XFeHead, ArtifactGate, student_t_nll
 
 RSS_LIMIT_GB = 8.0
 
@@ -54,6 +62,16 @@ def parse_args(argv=None):
     p.add_argument("--save-preds", action="store_true")
     p.add_argument("--max-steps", type=int, default=0, help="smoke-test cap")
     p.add_argument("--note", default="")
+    p.add_argument("--eval-batch", type=int, default=2048)
+    p.add_argument("--xfe-head", action="store_true")
+    p.add_argument("--artifact-gate", action="store_true")
+    p.add_argument("--student-t", action="store_true")
+    p.add_argument("--repeat-lambda", type=float, default=0.0)
+    p.add_argument("--repeat-pairs", type=int, default=128)
+    p.add_argument("--calib-frac", type=float, default=0.0)
+    p.add_argument("--noise-aug", type=float, default=0.0,
+                   help="per-pixel prob of adding N(0, noise_scale^2) after warmup (SpecTE-style)")
+    p.add_argument("--noise-scale", type=float, default=1.0)
     p.add_argument("--covariates", action="store_true",
                    help="feed exogenous covariates (snrg + per-spectrum stats) to the model")
     return p.parse_args(argv)
@@ -86,7 +104,9 @@ def lr_at(step, total_steps, warmup_steps, lr0, min_lr):
 
 
 @torch.no_grad()
-def predict_split(model, X, cov, y_mean, y_std, batch=2048):
+def predict_split(model, X, cov, y_mean, y_std, batch=2048, log_nu=None,
+                  lmean=None, lstd=None):
+    """Physical-unit (pred, sigma). sigma accounts for Student-t variance if used."""
     model.eval()
     mus, vars_ = [], []
     for i in range(0, X.shape[0], batch):
@@ -95,10 +115,45 @@ def predict_split(model, X, cov, y_mean, y_std, batch=2048):
         vars_.append(var)
     mu = torch.cat(mus).float().cpu().numpy()
     var = torch.cat(vars_).float().cpu().numpy()
+    if log_nu is not None:
+        nu = 2.0 + torch.nn.functional.softplus(log_nu.detach().cpu())
+        var = var * (nu / (nu - 2.0)).numpy()      # t-scale -> variance
     pred = mu * y_std + y_mean
     sigma = np.sqrt(np.clip(var, 0, None)) * y_std
     model.train()
     return pred, sigma
+
+
+@torch.no_grad()
+def fit_calib(model, X, cov, y_std_space, lmean, lstd, batch, log_nu):
+    """Per-param σ scale from a TRAIN holdout (never valid/test)."""
+    pred, sigma = predict_split(model, X, cov, lmean, lstd, batch, log_nu)
+    z = (y_std_space - pred) / sigma
+    c = np.clip(np.nanstd(z, axis=0, ddof=1), 0.25, 5.0)
+    return c
+
+
+def build_pair_bank(object_group, fit_rows=None):
+    """Consecutive same-object row pairs (i, j) for the consistency loss."""
+    og = np.asarray(object_group)
+    order = np.argsort(og, kind="stable")
+    og_s = og[order]
+    starts = np.flatnonzero(np.r_[True, og_s[1:] != og_s[:-1]])
+    ends = np.r_[starts[1:], len(og_s)]
+    pi, pj = [], []
+    for s, e in zip(starts, ends):
+        if e - s > 1:
+            g = order[s:e]
+            pi.append(g[:-1])
+            pj.append(g[1:])
+    if not pi:
+        return None
+    pi = np.concatenate(pi)
+    pj = np.concatenate(pj)
+    if fit_rows is not None:
+        keep = np.isin(pi, fit_rows) & np.isin(pj, fit_rows)
+        pi, pj = pi[keep], pj[keep]
+    return pi, pj
 
 
 def main(argv=None):
@@ -114,7 +169,6 @@ def main(argv=None):
     out_dir = os.path.join(args.out_root, tag)
     os.makedirs(out_dir, exist_ok=True)
 
-    proc = psutil.Process()
     rss_start = rss_gb()
     t0 = time.time()
 
@@ -143,11 +197,32 @@ def main(argv=None):
         cs = Covtr.std(0, keepdim=True).clamp_min(1e-6)
         Covtr, Covva = (Covtr - cm) / cs, (Covva - cm) / cs
         cov_stats = (cm.cpu().numpy(), cs.cpu().numpy())
-    n_cov = 6 if args.covariates else 0
-    steps_per_epoch = (n + args.batch - 1) // args.batch
 
-    model = build_model(args.model, **parse_arch(args.arch)).to(device)
+    # ---- calibration holdout (by object) from TRAIN only
+    fit_idx = torch.arange(n, device=device)
+    cal_idx = None
+    if args.calib_frac > 0:
+        og = np.asarray(meta_tr["object_group"])
+        uniq = np.unique(og)
+        n_cal = max(1, int(len(uniq) * args.calib_frac))
+        cal_objs = uniq[-n_cal:]
+        cal_mask = np.isin(og, cal_objs)
+        cal_idx = torch.tensor(np.where(cal_mask)[0], device=device)
+        fit_idx = torch.tensor(np.where(~cal_mask)[0], device=device)
+        print(f"[{tag}] calib holdout {len(cal_idx)} rows / {n_cal} objects", flush=True)
+    n_fit = len(fit_idx)
+
+    # ---- model (+ optional atomic adaptation wrappers)
+    model = build_model(args.model, **parse_arch(args.arch))
+    if args.artifact_gate:
+        model = ArtifactGate(model)
+    if args.xfe_head:
+        model = XFeHead(model)
+    model = model.to(device)
     n_params = sum(p.numel() for p in model.parameters())
+    log_nu = None
+    if args.student_t:
+        log_nu = nn.Parameter(torch.zeros(dm.N_TARGET, device=device))
 
     # ---- optimizer: weight decay on matmul weights only
     decay, no_decay = [], []
@@ -156,17 +231,28 @@ def main(argv=None):
             continue
         (no_decay if p.ndim <= 1 else decay).append(p)
     lr0 = args.lr if args.lr is not None else args.blr * args.batch / 256
+    steps_per_epoch = (n_fit + args.batch - 1) // args.batch
     total_steps = args.epochs * steps_per_epoch if args.max_steps == 0 else args.max_steps
     warmup_steps = int(args.warmup_epochs * steps_per_epoch)
-    opt = torch.optim.AdamW(
-        [{"params": decay, "weight_decay": args.weight_decay},
-         {"params": no_decay, "weight_decay": 0.0}],
-        lr=lr0, betas=(0.9, 0.95))
+    groups = [{"params": decay, "weight_decay": args.weight_decay},
+              {"params": no_decay, "weight_decay": 0.0}]
+    if log_nu is not None:
+        groups.append({"params": [log_nu], "weight_decay": 0.0})
+    opt = torch.optim.AdamW(groups, lr=lr0, betas=(0.9, 0.95))
+
+    # ---- same-object pair bank
+    pair_bank = None
+    if args.repeat_lambda > 0:
+        fit_rows = fit_idx.cpu().numpy() if cal_idx is not None else None
+        pair_bank = build_pair_bank(meta_tr["object_group"], fit_rows)
+        if pair_bank is not None:
+            pair_bank = (torch.tensor(pair_bank[0], device=device),
+                         torch.tensor(pair_bank[1], device=device))
+            print(f"[{tag}] repeat pairs: {len(pair_bank[0])}", flush=True)
 
     print(f"[{tag}] model={args.model} params={n_params/1e6:.2f}M "
-          f"n_train={n} batch={args.batch} steps/epoch={steps_per_epoch} "
-          f"lr0={lr0:.2e} wd={args.weight_decay} rss0={rss_start:.2f}GB",
-          flush=True)
+          f"n_fit={n_fit} batch={args.batch} steps/epoch={steps_per_epoch} "
+          f"lr0={lr0:.2e} wd={args.weight_decay} rss0={rss_start:.2f}GB", flush=True)
 
     history = []
     best, best_comp = None, float("inf")
@@ -175,17 +261,30 @@ def main(argv=None):
     stop = False
     for epoch in range(1, args.epochs + 1):
         model.train()
-        perm = torch.randperm(n, device=device)
+        perm = torch.randperm(n_fit, device=device)
         t_ep = time.time()
         train_loss, nb = 0.0, 0
         for it in range(steps_per_epoch):
             if args.max_steps and global_step >= args.max_steps:
                 stop = True
                 break
-            idx = perm[it * args.batch:(it + 1) * args.batch]
+            idx = fit_idx[perm[it * args.batch:(it + 1) * args.batch]]
             x, y = Xtr[idx], Ytr[idx]
+            if args.noise_aug > 0 and epoch > args.warmup_epochs:
+                corrupt = torch.rand_like(x) < args.noise_aug
+                x = x + corrupt * torch.randn_like(x) * args.noise_scale
             mu, var = model(x, Covtr[idx] if Covtr is not None else None)
-            loss = pdpl_loss(y, mu, var)
+            if args.student_t:
+                loss = student_t_nll(y, mu, var, log_nu)
+            else:
+                loss = pdpl_loss(y, mu, var)
+            if pair_bank is not None:
+                r = torch.randint(len(pair_bank[0]), (args.repeat_pairs,),
+                                  device=device)
+                ii, jj = pair_bank[0][r], pair_bank[1][r]
+                mu_i, _ = model(Xtr[ii], Covtr[ii] if Covtr is not None else None)
+                mu_j, _ = model(Xtr[jj], Covtr[jj] if Covtr is not None else None)
+                loss = loss + args.repeat_lambda * torch.mean((mu_i - mu_j) ** 2)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
@@ -202,7 +301,15 @@ def main(argv=None):
         entry = {"epoch": epoch, "train_loss": train_loss / max(nb, 1),
                  "lr": lr, "epoch_sec": time.time() - t_ep}
         if epoch % args.eval_every == 0 or epoch == args.epochs or stop:
-            pred, sigma = predict_split(model, Xva, Covva, lmean, lstd)
+            pred, sigma = predict_split(model, Xva, Covva, lmean, lstd,
+                                        batch=args.eval_batch, log_nu=log_nu)
+            calib_scale = None
+            if cal_idx is not None:
+                calib_scale = fit_calib(model, Xtr[cal_idx],
+                                         Covtr[cal_idx] if Covtr is not None else None,
+                                         Ytr[cal_idx].float().cpu().numpy(),
+                                         lmean, lstd, args.eval_batch, log_nu)
+                sigma = sigma * calib_scale[None, :]
             res = eh.evaluate(pred, meta_va["labels"], meta_va["snrg"],
                               meta_va["object_group"], sigma=sigma, split="valid")
             entry["valid_composite"] = res["overall"]["composite"]
@@ -211,7 +318,9 @@ def main(argv=None):
             if entry["valid_composite"] < best_comp:
                 best, best_comp = res, entry["valid_composite"]
                 torch.save({"model": model.state_dict(), "epoch": epoch,
-                            "args": vars(args), "arch": parse_arch(args.arch)},
+                            "args": vars(args), "arch": parse_arch(args.arch),
+                            "calib_scale": calib_scale,
+                            "log_nu": None if log_nu is None else log_nu.detach().cpu()},
                            os.path.join(out_dir, "best.pt"))
             if args.save_preds:
                 np.savez(os.path.join(out_dir, "valid_preds.npz"),
@@ -231,7 +340,7 @@ def main(argv=None):
         "args": vars(args), "n_params": n_params,
         "wall_min": wall_min, "peak_rss_gb": peak_rss,
         "vram_peak_gb": vram_gb, "history": history, "best_valid": best,
-        "n_cov": n_cov, "cov_stats": cov_stats,
+        "n_cov": 6 if args.covariates else 0, "cov_stats": cov_stats,
     }
     with open(os.path.join(out_dir, "metrics.json"), "w") as f:
         json.dump(summary, f, indent=1)

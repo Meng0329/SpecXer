@@ -1,0 +1,3 @@
+[iter04_sst] model=sst params=1.04M n_fit=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter04_sst] epoch   1 loss 0.0669 comp 0.3421 lr 6.67e-04 57s rss 1.44GB
+[iter04_sst] epoch   2 loss -0.5951 comp 0.2807 lr 1.33e-03 56s rss 1.47GB

@@ -1,0 +1,1 @@
+[iter02_timemixer] model=timemixer params=10.23M n_train=167522 batch=256 steps/epoch=655 lr0=1.00e-03 wd=0.05 rss0=0.56GB
