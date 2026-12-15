@@ -164,3 +164,96 @@ class TimeXerMS(nn.Module):
         h, _ = self.encode(x, cov)
         z = h[:, -1]
         return self.mu(z), torch.nn.functional.softplus(self.var(z)) + 1e-4
+
+
+class TimeXerMSLocal(nn.Module):
+    """Multi-scale TimeXer with per-scale local pre-encoding before joint fusion.
+
+    TimeXerMS mixes the coarse (15 tokens) and fine (69 tokens) grids in one joint
+    attention stack from layer 1, so the fine tokens dominate the attention budget
+    and the coarse continuum shape is diluted. Here each grid first runs 2 local
+    self-attention layers in isolation (where it can form scale-appropriate
+    features), and only then are the two sets concatenated with one global token
+    for the joint layers (which also cross-attend the snrg covariates).
+    """
+
+    def __init__(self, in_len=3450, patch_len=50, patch_len_coarse=230, d_model=160,
+                 depth=6, heads=8, local_depth=2, n_cov=6, d_ff=None, dropout=0.1,
+                 out_dim=19, **_):
+        super().__init__()
+        self.patch_len = patch_len
+        self.plc = patch_len_coarse
+        self.n_fine = math.ceil(in_len / patch_len)
+        self.n_coarse = math.ceil(in_len / patch_len_coarse)
+        self.pad_f = nn.ReplicationPad1d((0, self.n_fine * patch_len - in_len))
+        self.pad_c = nn.ReplicationPad1d((0, self.n_coarse * self.plc - in_len))
+        self.emb_fine = nn.Linear(patch_len, d_model, bias=False)
+        self.emb_coarse = nn.Linear(self.plc, d_model, bias=False)
+        self.pos_fine = nn.Parameter(
+            torch.zeros(1, self.n_fine, d_model) + sincos_1d(self.n_fine, d_model),
+            requires_grad=False)
+        self.pos_coarse = nn.Parameter(
+            torch.zeros(1, self.n_coarse, d_model) + sincos_1d(self.n_coarse, d_model),
+            requires_grad=False)
+        self.scale_fine = nn.Parameter(torch.randn(1, 1, d_model) * 0.02)
+        self.scale_coarse = nn.Parameter(torch.randn(1, 1, d_model) * 0.02)
+        d_ff = d_ff or 4 * d_model
+        self.local_fine = nn.ModuleList(
+            [TimeXerLayer(d_model, heads, d_ff, dropout) for _ in range(local_depth)])
+        self.local_coarse = nn.ModuleList(
+            [TimeXerLayer(d_model, heads, d_ff, dropout) for _ in range(local_depth)])
+        self.glb_token = nn.Parameter(torch.randn(1, 1, d_model) * 0.02)
+        self.ex_embed = nn.Linear(1, d_model)
+        self.ex_pos = nn.Parameter(torch.randn(1, n_cov, d_model) * 0.02)
+        self.layers = nn.ModuleList(
+            [TimeXerLayer(d_model, heads, d_ff, dropout) for _ in range(depth)])
+        self.norm = nn.LayerNorm(d_model)
+        self.mu = nn.Linear(d_model, out_dim)
+        self.var = nn.Linear(d_model, out_dim)
+
+    def _local(self, h, ex, layers):
+        """Run a scale's tokens through its local stack (no global token)."""
+        B = h.shape[0]
+        g = self.glb_token.expand(B, -1, -1)
+        hs = torch.cat([h, g], dim=1)
+        for lyr in layers:
+            hs = lyr(hs, ex)
+        return hs[:, :-1]
+
+    def encode(self, x, cov=None):
+        if x.ndim == 2:
+            x = x.unsqueeze(1)
+        pf = self.pad_f(x)[:, 0].unfold(-1, self.patch_len, self.patch_len)
+        pc = self.pad_c(x)[:, 0].unfold(-1, self.plc, self.plc)
+        B = x.shape[0]
+        if cov is None:
+            cov = torch.zeros(B, self.ex_pos.shape[1], device=x.device)
+        ex = self.ex_embed(cov.unsqueeze(-1)) + self.ex_pos
+        hf = self.emb_fine(pf) + self.pos_fine[:, :self.n_fine] + self.scale_fine
+        hc = self.emb_coarse(pc) + self.pos_coarse[:, :self.n_coarse] + self.scale_coarse
+        hf = self._local(hf, ex, self.local_fine)
+        hc = self._local(hc, ex, self.local_coarse)
+        h = torch.cat([hc, hf, self.glb_token.expand(B, -1, -1)], dim=1)
+        for lyr in self.layers:
+            h = lyr(h, ex)
+        return self.norm(h), pf
+
+    def encode_patches(self, p, cov=None):
+        return self.encode_patches_fine(p, cov)
+
+    def encode_patches_fine(self, p, cov=None):
+        B = p.shape[0]
+        if cov is None:
+            cov = torch.zeros(B, self.ex_pos.shape[1], device=p.device)
+        ex = self.ex_embed(cov.unsqueeze(-1)) + self.ex_pos
+        hf = self.emb_fine(p) + self.pos_fine[:, :self.n_fine] + self.scale_fine
+        hf = self._local(hf, ex, self.local_fine)
+        h = torch.cat([hf, self.glb_token.expand(B, -1, -1)], dim=1)
+        for lyr in self.layers:
+            h = lyr(h, ex)
+        return self.norm(h)
+
+    def forward(self, x, cov=None):
+        h, _ = self.encode(x, cov)
+        z = h[:, -1]
+        return self.mu(z), torch.nn.functional.softplus(self.var(z)) + 1e-4

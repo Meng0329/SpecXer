@@ -7,7 +7,7 @@ from .specte import SpecTE
 from .starnet import StarNet
 from .srsnet import SRSNet
 from .timemixer import TimeMixerNet
-from .timexer import TimeXerNet, TimeXerMS
+from .timexer import TimeXerNet, TimeXerMS, TimeXerMSLocal
 from .sst import SSTNet
 from .kairos import KairosSpec
 from .mixlinear import MixLinearSpec
@@ -20,6 +20,7 @@ REGISTRY = {
     "timemixer": TimeMixerNet,
     "timexer": TimeXerNet,
     "timexer_ms": TimeXerMS,
+    "timexer_ms2": TimeXerMSLocal,
     "sst": SSTNet,
     "kairos": KairosSpec,
     "mixlinear": MixLinearSpec,
