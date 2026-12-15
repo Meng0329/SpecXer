@@ -168,7 +168,9 @@ flight), multi-scale fusion (iter-14 in flight), ensembling (2-run already 0.217
 | ensemble | composite | Teff | RV | FeH | σ_repeat |
 |---|---|---|---|---|---|
 | iter10+iter12 | 0.2170 | 46.20 | 3.92 | 0.0356 | 0.0746 |
-| iter11+iter12 | **0.2140** | 44.19 | 3.72 | 0.0347 | 0.0724 |
+| iter11+iter12 | 0.2140 | 44.19 | 3.72 | 0.0347 | 0.0724 |
+| iter14+iter11 | **0.2116** | 42.70 | **3.477** | 0.0341 | 0.0715 |
+| iter14+iter11+iter12 | 0.2111 | 42.73 | 3.539 | **0.0339** | **0.0697** |
 
 Ensembling fine-patch capacity (iter-11) with the student-t variant (iter-12) gains
 1.6% over the best single model. Ensemble sigma is over-wide (std_z 0.31) from the
