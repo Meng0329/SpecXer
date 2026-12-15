@@ -1,7 +1,7 @@
 #!/bin/bash
 # GPU1 chain after iter19b: stronger same-star consistency (sigma_repeat target >=15%)
 cd /data/mzb/lamost
-until grep -q "\[calib\]" results/runs/iter19b_rvalign_trunkRV.log 2>/dev/null; do sleep 60; done
+until grep -q "mean_std_z" results/runs/iter19b_rvalign_trunkRV.log 2>/dev/null; do sleep 60; done
 CUDA_VISIBLE_DEVICES=1 python3 -m src.train --model timexer --tag iter21_repeat15 \
   --epochs 60 --batch 512 --blr 0.001 --seed 2 --weight-decay 0.05 \
   --covariates --noise-aug 0.05 --xfe-head --artifact-gate --student-t --calib-frac 0.05 \
