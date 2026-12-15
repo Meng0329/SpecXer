@@ -162,3 +162,15 @@ Decision: **keep** — capacity-scaled fine patching dominates on every axis; no
 backbone to beat. Still short of target line (Teff 38, RV 3.10, FeH 0.031) -> next
 levers: longer training (60 ep), same-star pretrain + consistency (iter-15/16 in
 flight), multi-scale fusion (iter-14 in flight), ensembling (2-run already 0.2170).
+
+### Ensembling check (valid)
+
+| ensemble | composite | Teff | RV | FeH | σ_repeat |
+|---|---|---|---|---|---|
+| iter10+iter12 | 0.2170 | 46.20 | 3.92 | 0.0356 | 0.0746 |
+| iter11+iter12 | **0.2140** | 44.19 | 3.72 | 0.0347 | 0.0724 |
+
+Ensembling fine-patch capacity (iter-11) with the student-t variant (iter-12) gains
+1.6% over the best single model. Ensemble sigma is over-wide (std_z 0.31) from the
+uncorrected student-t scale; final calibration will be refit on a train holdout at
+Stage 3 with the fixed clip.
