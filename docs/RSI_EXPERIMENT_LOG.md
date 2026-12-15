@@ -309,3 +309,33 @@ per-sample upweight feature, commit b4c218b):
 - iter22_lsnrw3 (GPU0, after iter20): low-S/N rows (snrg<12, 8% of train) ×3 loss weight.
 Also fixed a latent bug: GPU0 queue waited for a "DONE" marker the training log never
 writes; all queue waits now use the final `[calib]` line.
+
+## Fair baselines complete + iter-18 capacity verdict (2026-12-16)
+
+All comparison baselines now use the same split, frozen eval harness, 60 epochs and
+noise augmentation (fair tuning, <8 GB RSS):
+
+| baseline | composite | note |
+|---|---|---|
+| SpecTE reproduction | 0.2213 | locked reference |
+| SpecTE + same-star pretrain | 0.2225 | pretrain cuts its RV 4.54→3.88, hurts Teff/FeH slightly |
+| SRSNet fair | 0.2228 | best baseline RV 3.732; 1/19 vs SpecTE |
+| StarGRUNet fair | 0.2529 | BiGRU+attention capacity-limited |
+| The Cannon (quadratic) | 0.7627 | generative polynomial model |
+| SHBoost-style GBDT (sklearn HGB) | 0.2704 | xgboost unavailable, HGB substitute |
+
+Our 5-run ensemble 0.2090 beats the best fair baseline by 5.6% composite and 19/19
+parameters — the "baselines were under-tuned" objection is closed.
+
+### iter-18 — d256/90ep capacity push (discard, 0.2198)
+
+TimeXerMS d_model=256, patch 230+30, 90 epochs: RV 3.601 (best single-model RV so far)
+but Teff +2.0 K vs iter16b and weak lines all slightly worse; composite 0.2198 does
+not break the 0.2150 single-model ceiling. The 0.2145 recipe (iter16b) stands. iter18
+still earns a place as 6th ensemble member: 6-run ensemble 0.2088 (Teff 41.38,
+RV 3.358).
+
+Queued now: iter20 (weak-line ×3 loss weights, GPU0), iter19b (rvalign v2: RV read
+from trunk on aligned spectrum, GPU1), then iter22 (low-S/N upweight ×3) and iter21
+(repeat-λ 0.15) targeting the three stratified mandatory gaps (S/N<12 7.8%, FeH<-1
+13.9%, σ_repeat 13.5% vs the ≥15% requirement).
