@@ -97,9 +97,12 @@ def parse_arch(pairs):
     return out
 
 
-def pdpl_loss(y, mu, var):
+def pdpl_loss(y, mu, var, w=None):
     # SpecTE's heteroscedastic Gaussian NLL (util.util.PDPL_loss, constant dropped)
-    return (0.5 * torch.log(var) + 0.5 * (y - mu) ** 2 / var).mean()
+    nll = 0.5 * torch.log(var) + 0.5 * (y - mu) ** 2 / var
+    if w is None:
+        return nll.mean()
+    return (nll * w).sum() / w.sum()
 
 
 def huber_loss(y, mu, var, delta=1.0, nll_weight=0.1):
@@ -255,6 +258,21 @@ def main(argv=None):
     log_nu = None
     if args.student_t:
         log_nu = nn.Parameter(torch.zeros(dm.N_TARGET, device=device))
+
+    # optional per-target loss weights (weak-line boost etc.)
+    param_weights = None
+    if args.param_weights:
+        w = torch.ones(dm.N_TARGET)
+        if "=" in args.param_weights:            # shorthand "Na=3,V=3"
+            for kv in args.param_weights.split(","):
+                k, v = kv.split("=")
+                w[dm.TARGETS.index(k.strip())] = float(v)
+        else:                                    # csv of 19 floats
+            w = torch.tensor([float(x) for x in args.param_weights.split(",")])
+        param_weights = w.to(device)
+        print(f"[{tag}] param weights: " +
+              " ".join(f"{t}={w[i]:g}" for i, t in enumerate(dm.TARGETS) if w[i] != 1.0),
+              flush=True)
     raw_model = model
     if ddp:
         model = nn.parallel.DistributedDataParallel(
@@ -319,11 +337,11 @@ def main(argv=None):
                 x = x + corrupt * torch.randn_like(x) * args.noise_scale
             mu, var = model(x, Covtr[idx] if Covtr is not None else None)
             if args.student_t:
-                loss = student_t_nll(y, mu, var, log_nu)
+                loss = student_t_nll(y, mu, var, log_nu, param_weights)
             elif args.loss == "huber":
                 loss = huber_loss(y, mu, var, nll_weight=args.nll_weight)
             else:
-                loss = pdpl_loss(y, mu, var)
+                loss = pdpl_loss(y, mu, var, param_weights)
             if pair_bank is not None:
                 r = torch.randint(len(pair_bank[0]), (args.repeat_pairs,),
                                   device=device)

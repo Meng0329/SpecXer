@@ -58,11 +58,13 @@ class ArtifactGate(nn.Module):
         return self.base(x, cov)
 
 
-def student_t_nll(y, mu, var, log_nu):
+def student_t_nll(y, mu, var, log_nu, w=None):
     """Heteroscedastic Student-t NLL with learnable per-parameter ν."""
     nu = 2.0 + F.softplus(log_nu)                # ν > 2 keeps finite variance
     z2 = (y - mu) ** 2 / var
     logp = (torch.special.gammaln(0.5 * (nu + 1)) - torch.special.gammaln(0.5 * nu)
             - 0.5 * torch.log(nu * math.pi * var)
             - 0.5 * (nu + 1) * torch.log1p(z2 / nu))
-    return -logp.mean()
+    if w is None:
+        return -logp.mean()
+    return (-logp * w).sum() / w.sum()
