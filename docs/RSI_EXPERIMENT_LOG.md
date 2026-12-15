@@ -355,3 +355,11 @@ Reading RV from the trunk (operating on the conv-warped spectrum) fixes the v1 R
 disaster (4.856 → 3.662) but the composite merely ties iter16b (0.2151 vs 0.2145):
 alignment adds a front-end without net gain. Kept only as 7th ensemble member
 (7-run ensemble 0.2085, Teff 41.4 / RV 3.36 range).
+
+### iter-22 — low-S/N sample upweight ×3 (discard, 0.2149)
+
+Same recipe as iter16b but loss weight ×3 for the 8% of rows with snrg<12: the
+S/N<12 slice is unchanged (0.3760 vs 0.3762) — the low-S/N regime is label-noise-
+bound, not sample-weight-bound. Both "push the weak regime" levers (iter20 param
+weights, iter22 sample weights) failed for the same reason the error-structure
+analysis predicted. Ensemble member (8-run 0.2083).
