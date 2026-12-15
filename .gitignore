@@ -14,3 +14,4 @@ __pycache__/
 results/runs/**/best.pt
 results/runs/**/final.pt
 results/runs/**/*.npy
+quarantine_extraneous_csv/

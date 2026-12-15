@@ -45,7 +45,10 @@ def make_cov(X, snrg, stats):
     cols = [torch.stack([X.mean(1), X.std(1), X.amax(1), X.amin(1)], 1),
             torch.stack([s1 / 100.0, torch.log10(1.0 + s1)], 1)]
     c = torch.cat(cols, 1)
-    cm, cs = stats
+    if isinstance(stats, dict):
+        cm, cs = stats["mean"], stats["std"]
+    else:
+        cm, cs = stats
     return (c - torch.as_tensor(cm, device=X.device)) / torch.as_tensor(cs, device=X.device)
 
 
@@ -54,6 +57,8 @@ def main():
     ap.add_argument("--run", required=True, help="results/runs/<tag>")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    if not a.i_am_in_stage_3:
+        raise SystemExit("refusing: test split is Stage-3 only; pass --i-am-in-stage-3")
     device = torch.device("cuda")
     model, metrics, ck = build_from_run(a.run, device)
     args = ck["args"]

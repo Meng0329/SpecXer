@@ -253,3 +253,16 @@ Hypothesis: the joint dual-grid stack dilutes the coarse tokens; pre-encoding ea
 in isolation (2 local layers each) then fusing should recover coarse strengths.
 Result: 0.2170 (RV 3.683, Teff 44.90) — beats single-grid iter-11 (0.2174) but not joint
 dual-grid iter-14 (0.2154). Dilution is not the limiting factor; keep as ensemble member.
+
+## Workspace hygiene + test-set guard (2026-12-16)
+
+Three CSVs appeared in `dataset/` at 22:19 on 12-15 — `test_parameters.csv`,
+`parameter_metrics.csv`, `parameter_macro_mae.csv`. They contain **per-row test-split
+reference labels plus predictions** (N=24,332) from an unrelated PCA-roundtrip study
+(columns direct / roundtrip / pca_reconstructed). They were **not** produced by this
+session: every run in results/runs reads only train/valid through `src/data_mmap.py`,
+and no test predictions exist anywhere in results/. The files were moved to
+`quarantine_extraneous_csv/` (git-ignored) and must never be used for tuning.
+
+Guard added: `src/eval_test.py` now refuses to run unless `--i-am-in-stage-3` is
+passed, so test cannot be touched accidentally before the locked Stage-3 replay.
