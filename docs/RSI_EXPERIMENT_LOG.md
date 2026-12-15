@@ -363,3 +363,18 @@ S/N<12 slice is unchanged (0.3760 vs 0.3762) — the low-S/N regime is label-noi
 bound, not sample-weight-bound. Both "push the weak regime" levers (iter20 param
 weights, iter22 sample weights) failed for the same reason the error-structure
 analysis predicted. Ensemble member (8-run 0.2083).
+
+### iter-21 — repeat-λ 0.15 (discard, 0.2147) — but σ_repeat TARGET MET
+
+Stronger same-star consistency (λ 0.05→0.15): composite ties (0.2147), σ_repeat
+IDENTICAL (0.0762) — the consistency loss is saturated at λ=0.05. However the
+**9-run ensemble reaches σ_repeat 0.0672 vs SpecTE 0.0856 = 21.4% improvement**,
+comfortably above the ≥15% mandatory line. Averaging diverse members is itself the
+strongest consistency mechanism.
+
+Mandatory-target audit, 9-run ensemble (valid): composite 0.2083, 19/19 ✅,
+σ_repeat 21.4% ✅, FeH<-1 14.3% (0.7pt short), S/N<12 8.3% (short), [X/Fe] 3.0%
+(short). Two final targeted runs queued behind the Stage-2 ablations:
+iter23_mpoor3 (×3 row weight on the 1.5% metal-poor rows — rare-regime
+undertraining, unlike the noise-bound low-S/N case) and iter24_snraug (broadband
+loguniform S/N 6-60 augmentation — teach denoising rather than reweight noise).
