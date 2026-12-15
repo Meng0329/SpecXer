@@ -144,3 +144,21 @@ huber with nll_weight 0.3-0.5 later.
 
 Negative transfers (supervisor stop-loss): iter-08 MixLinear-Spec killed @ep32 best 0.2311 —
 pixel-segmentation + FFT low-rank filtering loses to attention backbones on this task.
+
+### iter-11 — fine-patch capacity scaling (patch 30, d160, 6L, 40 ep)
+
+Atomic change vs iter-10 (patch 230, d160, 8L): fine 30-px patches + 6 layers.
+| | SpecTE ref | iter-12 (best w/ student-t) | **iter-11** |
+|---|---|---|---|
+| composite | 0.2213 | 0.2196 | **0.2174** |
+| Teff | 46.16 | 47.22 | **45.07** |
+| RV | 4.542 | 4.045 | **3.765** |
+| logg | 0.0789 | 0.0816 | 0.0778 |
+| FeH | 0.0374 | 0.0367 | **0.0359** |
+| FeH<-1 | 0.642 | 0.613 | **0.582** |
+| σ_repeat | 0.0848 | 0.0784 | 0.0779 |
+
+Decision: **keep** — capacity-scaled fine patching dominates on every axis; now the
+backbone to beat. Still short of target line (Teff 38, RV 3.10, FeH 0.031) -> next
+levers: longer training (60 ep), same-star pretrain + consistency (iter-15/16 in
+flight), multi-scale fusion (iter-14 in flight), ensembling (2-run already 0.2170).
