@@ -70,7 +70,7 @@ def main():
     n, L = Xt.shape
     G = np.zeros((210, 210))
     H = np.zeros((210, 3450))
-    CH = 1 << 20
+    CH = 16384
     for s in range(0, n, CH):
         e = min(s + CH, n)
         Phi = quad_features(theta_tr[s:e])                 # (m, 210)
@@ -88,7 +88,7 @@ def main():
     meta_v = dm.load_meta("valid")
     nv = Xv.shape[0]
     theta = np.zeros((nv, 19), dtype=np.float64)
-    B = 2048
+    B = 1024
     for it in range(a.iters):
         for s in range(0, nv, B):
             e = min(s + B, nv)
@@ -97,13 +97,11 @@ def main():
                 Phi = quad_features(theta[s:e])            # (b, 210)
                 r = Xc - Phi @ W                            # (b, 3450)
                 JPhi = quad_jac(theta[s:e])                 # (b, 210, 19)
-                J = np.einsum("bfp,fc->bcp", JPhi.transpose(0, 2, 1), W)  # (b,19,3450)
-                JtJ = np.einsum("bcp,bfp->bcf", J, J)
-                Jtr = np.einsum("bcp,bp->bc", J, r)
-                lam = 1e-4
-                JtJ[:, np.arange(19), np.arange(19)] += lam
-                dlt = np.linalg.solve(JtJ, Jtr)
-                theta[s:e] += dlt
+                J = np.matmul(JPhi.transpose(0, 2, 1), W)    # (b, 19, 3450) GEMM
+                JtJ = J @ J.transpose(0, 2, 1)
+                Jtr = (J @ r[..., None])[..., 0]
+                JtJ[:, np.arange(19), np.arange(19)] += 1e-4
+                theta[s:e] += np.linalg.solve(JtJ, Jtr[..., None])[..., 0]
         mae = np.abs(theta * lstd + lmean - meta_v["labels"]).mean()
         print(f"[cannon] GN iter {it+1} meanMAE {mae:.4f} {time.time()-t0:.0f}s", flush=True)
 
@@ -113,13 +111,16 @@ def main():
     th_tr = np.zeros((len(sub), 19))
     Xs = np.asarray(Xt[np.sort(sub)], dtype=np.float64)
     for _ in range(a.iters):
-        Phi = quad_features(th_tr)
-        r = Xs - Phi @ W
-        JPhi = quad_jac(th_tr)
-        J = np.einsum("bfp,fc->bcp", JPhi.transpose(0, 2, 1), W)
-        JtJ = np.einsum("bcp,bfp->bcf", J, J)
-        JtJ[:, np.arange(19), np.arange(19)] += 1e-4
-        th_tr += np.linalg.solve(JtJ, np.einsum("bcp,bp->bc", J, r))
+        for ss in range(0, len(th_tr), 1024):
+            ee = min(ss + 1024, len(th_tr))
+            Phi = quad_features(th_tr[ss:ee])
+            r = Xs[ss:ee] - Phi @ W
+            JPhi = quad_jac(th_tr[ss:ee])
+            J = np.matmul(JPhi.transpose(0, 2, 1), W)
+            JtJ = J @ J.transpose(0, 2, 1)
+            JtJ[:, np.arange(19), np.arange(19)] += 1e-4
+            Jtr = (J @ r[..., None])[..., 0]
+            th_tr[ss:ee] += np.linalg.solve(JtJ, Jtr[..., None])[..., 0]
     sig_p = (th_tr * lstd + lmean - meta["labels"][np.sort(sub)]).std(axis=0)
     sigma = np.tile(sig_p, (nv, 1))
     res_v = eh.evaluate(pred.astype(np.float32), meta_v["labels"], meta_v["snrg"],
