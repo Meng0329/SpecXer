@@ -348,3 +348,10 @@ targeted weak lines all got *worse* (Na 0.2130, V 0.1546, Cr 0.1215 vs 0.2084/0.
 analysis: the weak-line floor is label noise, so upweighting just amplifies noise
 fitting instead of signal. Weak-line gains must come from better denoising
 (same-star pretraining, ensemble), not loss reweighting.
+
+### iter-19b — rvalign v2, RV from trunk on the aligned spectrum (discard, 0.2151)
+
+Reading RV from the trunk (operating on the conv-warped spectrum) fixes the v1 RV
+disaster (4.856 → 3.662) but the composite merely ties iter16b (0.2151 vs 0.2145):
+alignment adds a front-end without net gain. Kept only as 7th ensemble member
+(7-run ensemble 0.2085, Teff 41.4 / RV 3.36 range).
