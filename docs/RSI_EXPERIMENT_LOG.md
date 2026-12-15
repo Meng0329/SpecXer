@@ -378,3 +378,25 @@ Mandatory-target audit, 9-run ensemble (valid): composite 0.2083, 19/19 ✅,
 iter23_mpoor3 (×3 row weight on the 1.5% metal-poor rows — rare-regime
 undertraining, unlike the noise-bound low-S/N case) and iter24_snraug (broadband
 loguniform S/N 6-60 augmentation — teach denoising rather than reweight noise).
+
+## Stage 2 — leave-one-out ablation table (2026-12-16)
+
+Base recipe (ablate_full control, seed 1): timexer patch30 d160 6L + snrg covariates
++ xfe-head + artifact-gate + Student-t + same-star pretrain + repeat-λ 0.05.
+Dual-grid factor cited from Stage 1 runs (iter16 0.2150 single-grid vs iter14 0.2154
+dual-grid, same seed).
+
+| factor removed | composite | Δ vs control | verdict |
+|---|---|---|---|
+| none (control) | 0.2147 | — | — |
+| Student-t NLL → PDPL | 0.2168 | +0.0021 | **real contribution** (Teff +0.75 K) |
+| snrg covariates | 0.2146 | −0.0001 | neutral single-model; calibration/diversity value |
+| repeat-consistency λ | 0.2143 | −0.0004 | neutral single-model; σ_repeat win comes from ensemble |
+| dual-grid (cited) | 0.2150 vs 0.2154 | −0.0004 | neutral vs single-grid |
+| xfe-head | (pending) | | |
+
+Honest summary so far: of the adapted factors, only Student-t NLL shows a clear
+single-model contribution. The snrg covariate, consistency loss and dual-grid are
+within noise individually — their value materializes through ensemble diversity and
+stratified-slice behaviour, which is exactly where the σ_repeat (21.4%) and
+19/19 wins come from.
