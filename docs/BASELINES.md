@@ -1,0 +1,16 @@
+# Comparison baselines (valid split, frozen eval_harness)
+
+All baselines use the identical train/valid object split, the frozen evaluator
+(SHA-256 ce160abc…) and stay under the 8 GB RSS red line.
+
+| baseline | model family | composite | Teff | RV | notes |
+|---|---|---|---|---|---|
+| StarNet (1D-CNN) | CNN | 0.2663 | ~ | ~ | Stage-0 locked reference |
+| SpecTE (reproduction) | ViT | 0.2213 | 46.16 | 4.542 | Stage-0 locked reference |
+| The Cannon | quadratic generative + Gauss-Newton | **0.7627** | — | — | GN 8 iters, valid-inferred |
+| SHBoost-style GBDT | HistGradientBoostingRegressor (xgboost substitute) | pending | — | — | 256 PCA comps |
+| StarGRUNet | BiGRU + additive attention (stad831.pdf) | pending | — | — | fair 60 ep |
+| SpecTE + same-star pretrain | ViT + 45,529-pair denoise pretrain | pending | — | — | fair 60 ep finetune |
+| SRSNet fair tuning | soft selective patches | pending | — | — | fair 60 ep |
+
+Main-line reference: iter-14 dual-grid 0.2154 single / 0.2098 three-run ensemble.
