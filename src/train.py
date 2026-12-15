@@ -54,7 +54,10 @@ def parse_args(argv=None):
     p.add_argument("--min-lr", type=float, default=5e-6)
     p.add_argument("--warmup-epochs", type=float, default=3)
     p.add_argument("--weight-decay", type=float, default=0.4)
-    p.add_argument("--loss", choices=["pdpl"], default="pdpl")
+    p.add_argument("--loss", choices=["pdpl", "huber"], default="pdpl",
+                   help="huber: robust median-ish objective aligned with the MAE metric")
+    p.add_argument("--nll-weight", type=float, default=0.1,
+                   help="auxiliary NLL weight on the variance head when --loss huber")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--eval-every", type=int, default=1)
     p.add_argument("--arch", action="append", default=[],
@@ -99,6 +102,13 @@ def pdpl_loss(y, mu, var):
     return (0.5 * torch.log(var) + 0.5 * (y - mu) ** 2 / var).mean()
 
 
+def huber_loss(y, mu, var, delta=1.0, nll_weight=0.1):
+    """Robust objective (-> conditional median) + small NLL to keep the var head sane."""
+    huber = torch.nn.functional.huber_loss(mu, y, delta=delta)
+    nll = (0.5 * torch.log(var) + 0.5 * (y - mu.detach()) ** 2 / var).mean()
+    return huber + nll_weight * nll
+
+
 def lr_at(step, total_steps, warmup_steps, lr0, min_lr):
     if step < warmup_steps:
         return lr0 * (step + 1) / max(1, warmup_steps)
@@ -132,7 +142,7 @@ def fit_calib(model, X, cov, y_std_space, lmean, lstd, batch, log_nu):
     """Per-param σ scale from a TRAIN holdout (never valid/test)."""
     pred, sigma = predict_split(model, X, cov, lmean, lstd, batch, log_nu)
     z = (y_std_space - pred) / sigma
-    c = np.clip(np.nanstd(z, axis=0, ddof=1), 0.25, 5.0)
+    c = np.clip(np.nanstd(z, axis=0, ddof=1), 0.02, 50.0)
     return c
 
 
@@ -308,6 +318,8 @@ def main(argv=None):
             mu, var = model(x, Covtr[idx] if Covtr is not None else None)
             if args.student_t:
                 loss = student_t_nll(y, mu, var, log_nu)
+            elif args.loss == "huber":
+                loss = huber_loss(y, mu, var, nll_weight=args.nll_weight)
             else:
                 loss = pdpl_loss(y, mu, var)
             if pair_bank is not None:
