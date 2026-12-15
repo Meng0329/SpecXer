@@ -26,6 +26,7 @@ import time
 import numpy as np
 import psutil
 import torch
+import torch.distributed as dist
 import torch.nn as nn
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -158,6 +159,14 @@ def build_pair_bank(object_group, fit_rows=None):
 
 def main(argv=None):
     args = parse_args(argv)
+    # --- torchrun DDP (2x A6000): RANK/WORLD_SIZE/LOCAL_RANK set by torchrun
+    ddp = int(os.environ.get("WORLD_SIZE", "1")) > 1
+    rank = int(os.environ.get("RANK", "0"))
+    local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+    if ddp:
+        torch.cuda.set_device(local_rank)
+        dist.init_process_group("nccl")
+    is_main = (not ddp) or (rank == 0)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     torch.cuda.manual_seed_all(args.seed)
@@ -165,6 +174,8 @@ def main(argv=None):
     torch.backends.cudnn.allow_tf32 = True
     device = torch.device("cuda")
     assert torch.cuda.is_available(), "GPU required"
+    if ddp:
+        device = torch.device(f"cuda:{local_rank}")
     tag = args.tag or f"{args.model}_s{args.seed}"
     out_dir = os.path.join(args.out_root, tag)
     os.makedirs(out_dir, exist_ok=True)
@@ -223,6 +234,10 @@ def main(argv=None):
     log_nu = None
     if args.student_t:
         log_nu = nn.Parameter(torch.zeros(dm.N_TARGET, device=device))
+    raw_model = model
+    if ddp:
+        model = nn.parallel.DistributedDataParallel(
+            model, device_ids=[local_rank])
 
     # ---- optimizer: weight decay on matmul weights only
     decay, no_decay = [], []
@@ -231,7 +246,8 @@ def main(argv=None):
             continue
         (no_decay if p.ndim <= 1 else decay).append(p)
     lr0 = args.lr if args.lr is not None else args.blr * args.batch / 256
-    steps_per_epoch = (n_fit + args.batch - 1) // args.batch
+    world_guess = int(os.environ.get("WORLD_SIZE", "1"))
+    steps_per_epoch = (n_fit + args.batch * world_guess - 1) // (args.batch * world_guess)
     total_steps = args.epochs * steps_per_epoch if args.max_steps == 0 else args.max_steps
     warmup_steps = int(args.warmup_epochs * steps_per_epoch)
     groups = [{"params": decay, "weight_decay": args.weight_decay},
@@ -250,7 +266,8 @@ def main(argv=None):
                          torch.tensor(pair_bank[1], device=device))
             print(f"[{tag}] repeat pairs: {len(pair_bank[0])}", flush=True)
 
-    print(f"[{tag}] model={args.model} params={n_params/1e6:.2f}M "
+    if is_main:
+        print(f"[{tag}] model={args.model} params={n_params/1e6:.2f}M "
           f"n_fit={n_fit} batch={args.batch} steps/epoch={steps_per_epoch} "
           f"lr0={lr0:.2e} wd={args.weight_decay} rss0={rss_start:.2f}GB", flush=True)
 
@@ -264,11 +281,17 @@ def main(argv=None):
         perm = torch.randperm(n_fit, device=device)
         t_ep = time.time()
         train_loss, nb = 0.0, 0
+        world = dist.get_world_size() if ddp else 1
+        my_rank = rank if ddp else 0
         for it in range(steps_per_epoch):
             if args.max_steps and global_step >= args.max_steps:
                 stop = True
                 break
-            idx = fit_idx[perm[it * args.batch:(it + 1) * args.batch]]
+            shard = perm[it * args.batch * world + my_rank * args.batch:
+                         it * args.batch * world + (my_rank + 1) * args.batch]
+            if len(shard) == 0:
+                continue
+            idx = fit_idx[shard]
             x, y = Xtr[idx], Ytr[idx]
             if args.noise_aug > 0 and epoch > args.warmup_epochs:
                 corrupt = torch.rand_like(x) < args.noise_aug
@@ -300,8 +323,10 @@ def main(argv=None):
 
         entry = {"epoch": epoch, "train_loss": train_loss / max(nb, 1),
                  "lr": lr, "epoch_sec": time.time() - t_ep}
-        if epoch % args.eval_every == 0 or epoch == args.epochs or stop:
-            pred, sigma = predict_split(model, Xva, Covva, lmean, lstd,
+        if ddp:
+            dist.barrier()
+        if (epoch % args.eval_every == 0 or epoch == args.epochs or stop) and is_main:
+            pred, sigma = predict_split(raw_model, Xva, Covva, lmean, lstd,
                                         batch=args.eval_batch, log_nu=log_nu)
             calib_scale = None
             if cal_idx is not None:
@@ -317,7 +342,7 @@ def main(argv=None):
             entry["valid_mae_teff"] = res["overall"]["per_param"]["Teff[K]"]["mae"]
             if entry["valid_composite"] < best_comp:
                 best, best_comp = res, entry["valid_composite"]
-                torch.save({"model": model.state_dict(), "epoch": epoch,
+                torch.save({"model": raw_model.state_dict(), "epoch": epoch,
                             "args": vars(args), "arch": parse_arch(args.arch),
                             "calib_scale": calib_scale,
                             "log_nu": None if log_nu is None else log_nu.detach().cpu()},
@@ -351,12 +376,17 @@ def main(argv=None):
             return o.item()
         return str(o)
 
-    with open(os.path.join(out_dir, "metrics.json"), "w") as f:
-        json.dump(summary, f, indent=1, default=_json_default)
-    print(f"[{tag}] DONE best composite={best_comp:.4f} "
-          f"wall={wall_min:.1f}min rss={peak_rss:.2f}GB vram={vram_gb:.2f}GB", flush=True)
-    if best is not None:
-        print(eh.format_table(best), flush=True)
+    if is_main:
+        with open(os.path.join(out_dir, "metrics.json"), "w") as f:
+            json.dump(summary, f, indent=1, default=_json_default)
+        print(f"[{tag}] DONE best composite={best_comp:.4f} "
+              f"wall={wall_min:.1f}min rss={peak_rss:.2f}GB vram={vram_gb:.2f}GB",
+              flush=True)
+        if best is not None:
+            print(eh.format_table(best), flush=True)
+    if ddp:
+        dist.barrier()
+        dist.destroy_process_group()
     return best
 
 

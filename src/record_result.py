@@ -1,5 +1,6 @@
 """Append a run to results.tsv (Stage 0 log) from its metrics.json."""
 import argparse
+import fcntl
 import json
 import os
 import subprocess
@@ -44,9 +45,14 @@ def row_from(tag, stage, it, change, decision, note, root="results/runs"):
 def append(row, path="results.tsv"):
     new = not os.path.exists(path)
     with open(path, "a") as f:
-        if new:
-            f.write("\t".join(COLUMNS) + "\n")
-        f.write("\t".join(str(row[c]) for c in COLUMNS) + "\n")
+        fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            if new:
+                f.write("\t".join(COLUMNS) + "\n")
+            f.write("\t".join(str(row[c]) for c in COLUMNS) + "\n")
+            f.flush()
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 if __name__ == "__main__":

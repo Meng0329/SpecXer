@@ -1,9 +1,0 @@
-[iter06_specte_noise] model=specte params=2.52M n_fit=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.4 rss0=0.56GB
-[iter06_specte_noise] epoch   1 loss -0.2018 comp 0.3316 lr 6.67e-04 19s rss 1.43GB
-[iter06_specte_noise] epoch   2 loss -0.6485 comp 0.2870 lr 1.33e-03 18s rss 1.53GB
-[iter06_specte_noise] epoch   3 loss -0.7216 comp 0.2750 lr 2.00e-03 18s rss 1.53GB
-[iter06_specte_noise] epoch   4 loss -0.7765 comp 0.2682 lr 1.99e-03 19s rss 1.53GB
-[iter06_specte_noise] epoch   5 loss -0.8345 comp 0.2480 lr 1.97e-03 19s rss 1.53GB
-[iter06_specte_noise] epoch   6 loss -0.8680 comp 0.2464 lr 1.94e-03 19s rss 1.53GB
-[iter06_specte_noise] epoch   7 loss -0.8969 comp 0.2417 lr 1.89e-03 19s rss 1.53GB
-[iter06_specte_noise] epoch   8 loss -0.9188 comp 0.2431 lr 1.84e-03 19s rss 1.53GB

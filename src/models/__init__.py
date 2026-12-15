@@ -9,6 +9,9 @@ from .srsnet import SRSNet
 from .timemixer import TimeMixerNet
 from .timexer import TimeXerNet
 from .sst import SSTNet
+from .kairos import KairosSpec
+from .mixlinear import MixLinearSpec
+from .pamod import PAModSpec
 
 REGISTRY = {
     "specte": SpecTE,
@@ -17,6 +20,9 @@ REGISTRY = {
     "timemixer": TimeMixerNet,
     "timexer": TimeXerNet,
     "sst": SSTNet,
+    "kairos": KairosSpec,
+    "mixlinear": MixLinearSpec,
+    "pamod": PAModSpec,
 }
 
 

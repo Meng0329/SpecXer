@@ -3,3 +3,14 @@
 [iter05_timexer_noise] epoch   2 loss -0.5383 comp 0.3067 lr 1.33e-03 36s rss 1.36GB
 [iter05_timexer_noise] epoch   3 loss -0.6339 comp 0.2881 lr 2.00e-03 36s rss 1.36GB
 [iter05_timexer_noise] epoch   4 loss -0.6815 comp 0.2670 lr 1.99e-03 36s rss 1.37GB
+[iter05_timexer_noise] epoch   5 loss -0.7327 comp 0.2647 lr 1.97e-03 36s rss 1.38GB
+[iter05_timexer_noise] epoch   6 loss -0.7747 comp 0.2523 lr 1.94e-03 36s rss 1.38GB
+[iter05_timexer_noise] epoch   7 loss -0.8024 comp 0.2473 lr 1.89e-03 28s rss 1.38GB
+[iter05_timexer_noise] epoch   8 loss -0.8265 comp 0.2507 lr 1.84e-03 18s rss 1.38GB
+[iter05_timexer_noise] epoch   9 loss -0.8466 comp 0.2498 lr 1.77e-03 18s rss 1.38GB
+[iter05_timexer_noise] epoch  10 loss -0.8632 comp 0.2457 lr 1.69e-03 18s rss 1.38GB
+[iter05_timexer_noise] epoch  11 loss -0.8807 comp 0.2397 lr 1.60e-03 20s rss 1.38GB
+[iter05_timexer_noise] epoch  12 loss -0.8980 comp 0.2390 lr 1.50e-03 18s rss 1.38GB
+[iter05_timexer_noise] epoch  13 loss -0.9157 comp 0.2394 lr 1.40e-03 18s rss 1.38GB
+[iter05_timexer_noise] epoch  14 loss -0.9283 comp 0.2455 lr 1.29e-03 18s rss 1.38GB
+[iter05_timexer_noise] epoch  15 loss -0.9415 comp 0.2363 lr 1.18e-03 18s rss 1.38GB
