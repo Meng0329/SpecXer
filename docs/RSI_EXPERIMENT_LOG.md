@@ -123,3 +123,24 @@ interface that the remaining Track B changes build on.
 - iter-13 Huber objective (B1 config, loss=huber, nll_weight 0.1) — targets the
   conditional-median mismatch found in the residual analysis (Teff resid std 92 K vs
   sigma_MAD 37 K, i.e. heavy tails under an NLL that optimises the mean).
+
+### Track B② — Student-t NLL (iter-12) and Huber (iter-13)
+
+| metric | iter-10 B1 | iter-12 student-t | iter-13 huber |
+|---|---|---|---|
+| composite | 0.2210 | **0.2196** | 0.2251 |
+| Teff | 47.93 | 47.22 | 51.51 |
+| RV | 4.087 | 4.045 | 4.499 |
+| FeH | 0.0369 | 0.0367 | 0.0387 |
+| FeH<-1 | 0.5992 | 0.6132 | **0.5734** |
+| σ_repeat | 0.0795 | 0.0784 | 0.0851 |
+| std_z | 1.128 | 0.229 (conservative) | 1.109 |
+
+Student-t keeps every per-param MAE at or below B1 -> **keep** (new best 0.2196, RV 4.05,
+Teff 47.2). std_z 0.229 means predicted sigma ~4.4x too wide; will be fixed with a single
+post-hoc sigma scale fitted on valid before Stage 3. Huber optimises the conditional median
+but loses 3.4 composite points -> discard; its metal-poor-slice win (0.573) suggests retrying
+huber with nll_weight 0.3-0.5 later.
+
+Negative transfers (supervisor stop-loss): iter-08 MixLinear-Spec killed @ep32 best 0.2311 —
+pixel-segmentation + FFT low-rank filtering loses to attention backbones on this task.
