@@ -78,6 +78,10 @@ def parse_args(argv=None):
     p.add_argument("--noise-scale", type=float, default=1.0)
     p.add_argument("--init-from", default=None,
                    help="pretrained trunk checkpoint (src/pretrain_masked.py)")
+    p.add_argument("--low-snr-weight", type=float, default=1.0,
+                   help="per-sample loss multiplier for snrg < --low-snr-cut")
+    p.add_argument("--low-snr-cut", type=float, default=12.0,
+                   help="snrg threshold defining the low-S/N upweighted group")
     p.add_argument("--param-weights", default="",
                    help="per-target loss weight: csv of 19 floats or 'NaH=3,VH=3'")
     p.add_argument("--covariates", action="store_true",
@@ -99,12 +103,17 @@ def parse_arch(pairs):
     return out
 
 
-def pdpl_loss(y, mu, var, w=None):
+def pdpl_loss(y, mu, var, w=None, sw=None):
     # SpecTE's heteroscedastic Gaussian NLL (util.util.PDPL_loss, constant dropped)
     nll = 0.5 * torch.log(var) + 0.5 * (y - mu) ** 2 / var
-    if w is None:
+    wt = 1.0
+    if w is not None:
+        wt = wt * w
+    if sw is not None:
+        wt = wt * sw[:, None]
+    if isinstance(wt, float):
         return nll.mean()
-    return (nll * w).sum() / w.sum()
+    return (nll * wt).sum() / wt.sum()
 
 
 def huber_loss(y, mu, var, delta=1.0, nll_weight=0.1):
@@ -275,6 +284,14 @@ def main(argv=None):
         print(f"[{tag}] param weights: " +
               " ".join(f"{t}={w[i]:g}" for i, t in enumerate(dm.TARGETS) if w[i] != 1.0),
               flush=True)
+    # optional per-sample low-S/N upweighting (stratified-regime target)
+    snrw = None
+    if args.low_snr_weight != 1.0:
+        row_w = torch.ones(len(meta_tr["snrg"]))
+        row_w[torch.as_tensor(np.asarray(meta_tr["snrg"]) < args.low_snr_cut)] = args.low_snr_weight
+        snrw = row_w.to(device)[fit_idx]
+        print(f"[{tag}] low-S/N upweight: w={args.low_snr_weight} for snrg<{args.low_snr_cut} "
+              f"({int((snrw != 1.0).sum())}/{n_fit} fit rows)", flush=True)
     raw_model = model
     if ddp:
         model = nn.parallel.DistributedDataParallel(
@@ -339,11 +356,11 @@ def main(argv=None):
                 x = x + corrupt * torch.randn_like(x) * args.noise_scale
             mu, var = model(x, Covtr[idx] if Covtr is not None else None)
             if args.student_t:
-                loss = student_t_nll(y, mu, var, log_nu, param_weights)
+                loss = student_t_nll(y, mu, var, log_nu, param_weights, sw=snrw[shard] if snrw is not None else None)
             elif args.loss == "huber":
                 loss = huber_loss(y, mu, var, nll_weight=args.nll_weight)
             else:
-                loss = pdpl_loss(y, mu, var, param_weights)
+                loss = pdpl_loss(y, mu, var, param_weights, sw=snrw[shard] if snrw is not None else None)
             if pair_bank is not None:
                 r = torch.randint(len(pair_bank[0]), (args.repeat_pairs,),
                                   device=device)
