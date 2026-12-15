@@ -63,6 +63,4 @@ class RVAlignNet(nn.Module):
         shift = rv_z * self.s
         x_al = linear_warp(x[:, 0], shift)                          # rest frame
         mu, var = self.trunk(x_al, cov)
-        mu = mu.clone()
-        mu[:, 0] = rv_z                                            # RV = front-end
-        return mu, var
+        return mu, var            # RV now comes from the trunk on the ALIGNED spectrum
