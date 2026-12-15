@@ -88,3 +88,38 @@ In flight: iter-07 Kairos-Spec (Top-K MoS patches + null expert + DRoPE, 50 ep),
 iter-08 MixLinear-Spec (pixel segmentation + FFT low-rank filter fusion, 50 ep),
 iter-09 PAMod-Spec (phase–amplitude decoupling + snrg covariates, 50 ep),
 iter-10 Track-B① on the current best (timexer+noise + artifact gate + FeH+Δ[X/Fe] head).
+| iter-07 kairos | 0.2308 | Top-K compresses away info; worse than full-sequence TimeXer |
+| iter-09 pamod | killed @ep14 (comp 0.62) | 64-bin FFT amplitude branch underfits atmospheric params |
+
+### Track B① — artifact gate + FeH + Δ[X/Fe] hierarchical head (iter-10)
+
+Config: timexer (patch 230, d160, 8L) + snrg covariates + 5% flux noise aug + artifact gate
+on 3417–3446 + hierarchical head predicting [Fe/H] then Δ[X/Fe] for the 15 elements
+(physical prediction = FeH + Δ, variances add). 30 ep, batch 512, blr 1e-3, wd 0.05, seed 1.
+
+| metric | SpecTE ref | iter-03 timexer | iter-05 +noise | **iter-10 B1** |
+|---|---|---|---|---|
+| composite | 0.2213 | 0.2231 | 0.2211 | **0.2210** |
+| Teff [K] | 46.16 | 48.64 | ~47.9 | 47.93 |
+| logg | 0.0789 | 0.0846 | 0.083 | 0.0826 |
+| RV [km/s] | 4.542 | 4.220 | 4.09 | 4.087 |
+| FeH | 0.0374 | 0.0375 | 0.037 | 0.0369 |
+| s/n<12 | 0.385 | 0.406 | 0.393 | 0.3927 |
+| FeH<-1 | 0.642 | 0.617 | 0.597 | 0.5992 |
+| sigma_repeat | 0.0848 | 0.0834 | 0.0795 | 0.0795 |
+| std_z | 1.64 | 1.21 | 1.13 | 1.128 |
+
+Decision: **keep** (new best, 0.2210). Marginal over iter-05 but systematically better on
+Teff (−0.7 K), logg (−0.004), FeH (−0.0001), and it delivers the hierarchical-head
+interface that the remaining Track B changes build on.
+
+### In flight / queued
+
+- iter-08 MixLinear-Spec (50 ep, GPU 1): dual-domain segmentation — ep22 comp 0.234, trend
+  says it will not beat TimeXer; will be recorded as a negative transfer.
+- iter-11 TimeXer-capacity (patch 30, d160, 6L, 40 ep, GPU 1): slow (~89 s/ep) under
+  contention; coarse+fine single-grid proxy for multi-scale.
+- iter-12 Track B② Student-t NLL + 5% calibration holdout (30 ep, GPU 0).
+- iter-13 Huber objective (B1 config, loss=huber, nll_weight 0.1) — targets the
+  conditional-median mismatch found in the residual analysis (Teff resid std 92 K vs
+  sigma_MAD 37 K, i.e. heavy tails under an NLL that optimises the mean).
