@@ -62,13 +62,10 @@ class TimeXerNet(nn.Module):
         self.mu = nn.Linear(d_model, out_dim)
         self.var = nn.Linear(d_model, out_dim)
 
-    def forward(self, x, cov=None):
-        if x.ndim == 2:
-            x = x.unsqueeze(1)
-        B = x.shape[0]
-        dev = x.device
-        x = self.pad(x)[:, 0]
-        p = x.unfold(-1, self.patch_len, self.patch_len)      # (B, N, P)
+    def encode_patches(self, p, cov=None):
+        """Patch tokens (B, N+1, D) incl. global from raw patches (B, N, P)."""
+        B = p.shape[0]
+        dev = p.device
         h = self.value_embedding(p) + self.pos[:, :self.n_patch]
         h = torch.cat([h, self.glb_token.expand(B, -1, -1)], dim=1)
         if cov is None:
@@ -76,5 +73,17 @@ class TimeXerNet(nn.Module):
         ex = self.ex_embed(cov.unsqueeze(-1)) + self.ex_pos
         for lyr in self.layers:
             h = lyr(h, ex)
-        z = self.norm(h[:, -1])
+        return self.norm(h)
+
+    def encode(self, x, cov=None):
+        """Return (tokens_with_global (B, N+1, D), raw_patches (B, N, P))."""
+        if x.ndim == 2:
+            x = x.unsqueeze(1)
+        xp = self.pad(x)[:, 0]
+        p = xp.unfold(-1, self.patch_len, self.patch_len)      # (B, N, P)
+        return self.encode_patches(p, cov), p
+
+    def forward(self, x, cov=None):
+        h, _ = self.encode(x, cov)
+        z = h[:, -1]
         return self.mu(z), torch.nn.functional.softplus(self.var(z)) + 1e-4

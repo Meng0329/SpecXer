@@ -1,0 +1,7 @@
+[iter09_pamod] model=pamod params=0.80M n_fit=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter09_pamod] epoch   1 loss 0.4846 comp 0.7054 lr 6.67e-04 27s rss 1.35GB
+[iter09_pamod] epoch   2 loss 0.3297 comp 0.6816 lr 1.33e-03 27s rss 1.42GB
+[iter09_pamod] epoch   3 loss 0.3010 comp 0.6662 lr 2.00e-03 44s rss 1.42GB
+[iter09_pamod] epoch   4 loss 0.2745 comp 0.6772 lr 2.00e-03 53s rss 1.42GB
+[iter09_pamod] epoch   5 loss 0.2623 comp 0.6450 lr 1.99e-03 54s rss 1.42GB
+[iter09_pamod] epoch   6 loss 0.2470 comp 0.6426 lr 1.98e-03 54s rss 1.42GB

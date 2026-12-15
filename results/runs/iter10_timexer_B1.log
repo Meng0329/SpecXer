@@ -1,0 +1,7 @@
+[iter10_timexer_B1] model=timexer params=1.08M n_fit=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter10_timexer_B1] epoch   1 loss 0.5016 comp 0.3573 lr 6.67e-04 38s rss 1.36GB
+[iter10_timexer_B1] epoch   2 loss -0.5166 comp 0.2952 lr 1.33e-03 38s rss 1.41GB
+[iter10_timexer_B1] epoch   3 loss -0.6317 comp 0.2817 lr 2.00e-03 38s rss 1.41GB
+[iter10_timexer_B1] epoch   4 loss -0.6836 comp 0.2715 lr 1.99e-03 38s rss 1.42GB
+[iter10_timexer_B1] epoch   5 loss -0.7334 comp 0.2576 lr 1.97e-03 38s rss 1.43GB
+[iter10_timexer_B1] epoch   6 loss -0.7673 comp 0.2539 lr 1.94e-03 37s rss 1.43GB

@@ -73,6 +73,8 @@ def parse_args(argv=None):
     p.add_argument("--noise-aug", type=float, default=0.0,
                    help="per-pixel prob of adding N(0, noise_scale^2) after warmup (SpecTE-style)")
     p.add_argument("--noise-scale", type=float, default=1.0)
+    p.add_argument("--init-from", default=None,
+                   help="pretrained trunk checkpoint (src/pretrain_masked.py)")
     p.add_argument("--covariates", action="store_true",
                    help="feed exogenous covariates (snrg + per-spectrum stats) to the model")
     return p.parse_args(argv)
@@ -225,6 +227,13 @@ def main(argv=None):
 
     # ---- model (+ optional atomic adaptation wrappers)
     model = build_model(args.model, **parse_arch(args.arch))
+    if args.init_from:
+        ck = torch.load(args.init_from, map_location=device, weights_only=False)
+        sd = {k: v for k, v in ck["model"].items()
+              if not k.endswith((".mu.weight", ".mu.bias", ".var.weight", ".var.bias"))}
+        missing, unexpected = model.load_state_dict(sd, strict=False)
+        print(f"[{tag}] init-from {args.init_from}: loaded {len(sd)} keys "
+              f"({len(missing)} head keys re-init)", flush=True)
     if args.artifact_gate:
         model = ArtifactGate(model)
     if args.xfe_head:

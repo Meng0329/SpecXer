@@ -1,0 +1,9 @@
+[iter08_mixlinear] model=mixlinear params=0.90M n_fit=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter08_mixlinear] epoch   1 loss -0.0104 comp 0.3634 lr 6.67e-04 61s rss 1.39GB
+[iter08_mixlinear] epoch   2 loss -0.5296 comp 0.2973 lr 1.33e-03 60s rss 1.48GB
+[iter08_mixlinear] epoch   3 loss -0.6553 comp 0.2903 lr 2.00e-03 60s rss 1.48GB
+[iter08_mixlinear] epoch   4 loss -0.7270 comp 0.2765 lr 2.00e-03 59s rss 1.48GB
+[iter08_mixlinear] epoch   5 loss -0.7951 comp 0.2573 lr 1.99e-03 59s rss 1.48GB
+[iter08_mixlinear] epoch   6 loss -0.8319 comp 0.2527 lr 1.98e-03 59s rss 1.48GB
+[iter08_mixlinear] epoch   7 loss -0.8660 comp 0.2510 lr 1.96e-03 59s rss 1.48GB
+[iter08_mixlinear] epoch   8 loss -0.8944 comp 0.2503 lr 1.94e-03 59s rss 1.48GB

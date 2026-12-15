@@ -77,3 +77,14 @@ Insights: coarse global attention (SpecTE patch 230) is strong for Teff/FeH; fin
 slice, best repeat). Next: TimeXer with multi-scale coarse+fine patching, then the 2026 transfers
 (Kairos-Spec Top-K multi-granularity + Null expert + DRoPE; MixLinear-Spec dual-domain
 segmentation + FFT low-rank; PAMod/DAG phase-amplitude decoupling).
+
+### Stage 1 continued — noise augmentation + 2026 transfers (valid, seed 1)
+
+| run | composite | note |
+|---|---|---|
+| iter-05 timexer+noise5% | **0.2211** | first to edge past SpecTE (0.2213); FeH<-1 slice -7% (0.597), σ_repeat -6% (0.0795), std_z 1.13 |
+
+In flight: iter-07 Kairos-Spec (Top-K MoS patches + null expert + DRoPE, 50 ep),
+iter-08 MixLinear-Spec (pixel segmentation + FFT low-rank filter fusion, 50 ep),
+iter-09 PAMod-Spec (phase–amplitude decoupling + snrg covariates, 50 ep),
+iter-10 Track-B① on the current best (timexer+noise + artifact gate + FeH+Δ[X/Fe] head).
