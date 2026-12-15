@@ -267,3 +267,13 @@ and no test predictions exist anywhere in results/. The files were moved to
 
 Guard added: `src/eval_test.py` now refuses to run unless `--i-am-in-stage-3` is
 passed, so test cannot be touched accidentally before the locked Stage-3 replay.
+
+### iter-19 — differentiable RV pre-alignment front-end (discard, 0.2162)
+
+Hypothesis (supervisor B): warp the spectrum into the rest frame with a differentiable
+RV estimate before the trunk, decoupling Doppler shift from Teff/FeH features.
+Result: Teff 44.17 / logg 0.0747 / FeH 0.0356 (all at or slightly better than dual-grid),
+BUT RV 4.856 vs 3.56 — the small conv front-end that drives the warp is far weaker at
+RV than the transformer trunk it replaced for that output. Net composite 0.2162.
+Follow-up queued (iter19b): keep the warp driven by the conv estimate, but read RV
+from the trunk operating on the ALIGNED spectrum.
