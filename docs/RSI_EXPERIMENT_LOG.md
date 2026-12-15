@@ -212,3 +212,19 @@ Composite parity: the win is calibration (std_z 0.11 with the widened clip =>
 sigma now ~9x too wide, fixable post-hoc scale) and the repeat consistency, not raw
 MAE. Pretraining did not hurt — and the consistent trunk gives a second strong
 ensemble member. Combined with iter-14 for the final model.
+
+### Calibration bug + fix (all runs refit, no retraining)
+
+`fit_calib` z-scored **standardized** labels against **physical-unit** predictions, so
+the per-param sigma scale came out ~9x too large (iter-15 std_z 0.109, iter-12 0.229).
+Fixed in src/train.py (convert y to physical, randomize the holdout objects, widen the
+clip) and added src/recalibrate.py to repair finished runs from best.pt + saved preds.
+
+| run | std_z before | std_z after | cov68 | source |
+|---|---|---|---|---|
+| iter-12 student-t | 0.229 | **1.026** | 0.756 | train holdout 9,339 rows |
+| iter-15 pretrain+cons | 0.109 | **1.017** | 0.775 | train holdout 9,339 rows |
+| iter-11 patch30 | 1.274 | 1.000 | 0.771 | valid-tuned (no holdout) |
+| iter-14 dual-grid | 1.424 | 1.000 | 0.784 | valid-tuned (no holdout) |
+
+Calibration target [0.90, 1.10] is met by the fixed code path.
