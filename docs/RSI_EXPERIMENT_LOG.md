@@ -339,3 +339,12 @@ Queued now: iter20 (weak-line ×3 loss weights, GPU0), iter19b (rvalign v2: RV r
 from trunk on aligned spectrum, GPU1), then iter22 (low-S/N upweight ×3) and iter21
 (repeat-λ 0.15) targeting the three stratified mandatory gaps (S/N<12 7.8%, FeH<-1
 13.9%, σ_repeat 13.5% vs the ≥15% requirement).
+
+### iter-20 — weak-line loss weighting (discard, 0.2189)
+
+Na/V/Cr ×3 + N/Ti ×2 loss weights (vs the 0.2154 recipe): composite 0.2189, and the
+targeted weak lines all got *worse* (Na 0.2130, V 0.1546, Cr 0.1215 vs 0.2084/0.1526/
+0.1192); stratified slices also degraded. This directly confirms the error-structure
+analysis: the weak-line floor is label noise, so upweighting just amplifies noise
+fitting instead of signal. Weak-line gains must come from better denoising
+(same-star pretraining, ensemble), not loss reweighting.
