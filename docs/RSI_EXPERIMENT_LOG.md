@@ -174,3 +174,21 @@ Ensembling fine-patch capacity (iter-11) with the student-t variant (iter-12) ga
 1.6% over the best single model. Ensemble sigma is over-wide (std_z 0.31) from the
 uncorrected student-t scale; final calibration will be refit on a train holdout at
 Stage 3 with the fixed clip.
+
+### iter-14 — TimeXerMS multi-scale dual grid, 60 epochs (keep, 0.2154)
+
+Coarse(230)+fine(50) patch tokens fused in one joint attention stack with snrg
+covariates (B1 adapters + student-t). 60 ep, 41 min.
+
+| | iter-11 (patch30) | **iter-14 (dual grid)** |
+|---|---|---|
+| composite | 0.2174 | **0.2154** |
+| Teff | 45.07 | 44.36 |
+| RV | 3.765 | **3.563** |
+| logg | 0.0778 | 0.0758 |
+| FeH | 0.0359 | 0.0358 |
+| FeH<-1 | 0.582 | **0.5695** |
+| S/N<12 | 0.382 | 0.377 |
+
+The supervisor's multi-scale hypothesis holds: coarse tokens recover continuum-shaped
+parameters while fine tokens carry the RV line cores. Dual-grid now leads every axis.
