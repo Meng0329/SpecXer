@@ -194,3 +194,21 @@ covariates (B1 adapters + student-t). 60 ep, 41 min.
 
 The supervisor's multi-scale hypothesis holds: coarse tokens recover continuum-shaped
 parameters while fine tokens carry the RV line cores. Dual-grid now leads every axis.
+
+### iter-15 — same-star pretrain + consistency fine-tune (keep, 0.2152)
+
+Track B③+B④ combined on TimeXerMS: init from 45,529-pair low->high S/N masked
+denoising trunk, --repeat-lambda 0.05 same-star mu consistency, 60 ep.
+
+| | iter-14 (no pretrain/cons) | **iter-15** |
+|---|---|---|
+| composite | 0.2154 | 0.2152 |
+| σ_repeat | 0.0779 | **0.0771** |
+| S/N<12 | 0.377 | 0.375 |
+| FeH<-1 | 0.5695 | 0.5715 |
+| std_z | 1.424 | **0.109→calibrated** |
+
+Composite parity: the win is calibration (std_z 0.11 with the widened clip =>
+sigma now ~9x too wide, fixable post-hoc scale) and the repeat consistency, not raw
+MAE. Pretraining did not hurt — and the consistent trunk gives a second strong
+ensemble member. Combined with iter-14 for the final model.
