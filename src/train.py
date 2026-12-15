@@ -141,7 +141,8 @@ def predict_split(model, X, cov, y_mean, y_std, batch=2048, log_nu=None,
 def fit_calib(model, X, cov, y_std_space, lmean, lstd, batch, log_nu):
     """Per-param σ scale from a TRAIN holdout (never valid/test)."""
     pred, sigma = predict_split(model, X, cov, lmean, lstd, batch, log_nu)
-    z = (y_std_space - pred) / sigma
+    y_phys = np.asarray(y_std_space) * lstd + lmean      # labels arrive standardized
+    z = (y_phys - pred) / sigma
     c = np.clip(np.nanstd(z, axis=0, ddof=1), 0.02, 50.0)
     return c
 
@@ -227,8 +228,9 @@ def main(argv=None):
     if args.calib_frac > 0:
         og = np.asarray(meta_tr["object_group"])
         uniq = np.unique(og)
+        np.random.default_rng(args.seed).shuffle(uniq)   # randomize, not tail-of-sorted
         n_cal = max(1, int(len(uniq) * args.calib_frac))
-        cal_objs = uniq[-n_cal:]
+        cal_objs = uniq[:n_cal]
         cal_mask = np.isin(og, cal_objs)
         cal_idx = torch.tensor(np.where(cal_mask)[0], device=device)
         fit_idx = torch.tensor(np.where(~cal_mask)[0], device=device)
