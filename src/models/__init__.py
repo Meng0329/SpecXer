@@ -1,0 +1,26 @@
+"""Model registry. Every model returns (mu, var) with var > 0.
+
+forward(x, cov=None): x (B, 3450) per-pixel standardized flux; cov optional
+(B, K) standardized exogenous covariates (used by TimeXer transfer).
+"""
+from .specte import SpecTE
+from .starnet import StarNet
+from .srsnet import SRSNet
+from .timemixer import TimeMixerNet
+from .timexer import TimeXerNet
+from .sst import SSTNet
+
+REGISTRY = {
+    "specte": SpecTE,
+    "starnet": StarNet,
+    "srsnet": SRSNet,
+    "timemixer": TimeMixerNet,
+    "timexer": TimeXerNet,
+    "sst": SSTNet,
+}
+
+
+def build_model(name: str, **kwargs):
+    if name not in REGISTRY:
+        raise KeyError(f"unknown model {name!r}; available: {sorted(REGISTRY)}")
+    return REGISTRY[name](**kwargs)

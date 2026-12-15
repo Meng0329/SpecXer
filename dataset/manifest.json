@@ -1,0 +1,33 @@
+{
+  "inputs": [
+    {
+      "path": "E:\\SPECTE\\1_Data_download_and_preprocessing\\参数估计参考集\\flux_estimation.npy",
+      "size": 3311765528,
+      "mtime_ns": 1795660549784113600
+    },
+    {
+      "path": "E:\\SPECTE\\1_Data_download_and_preprocessing\\参数估计参考集\\estimation_obsid_label.csv",
+      "size": 74342180,
+      "mtime_ns": 1795659100023876100,
+      "sha256": "e6817f18cebe615a577b05847621997cab180d9a90d6ba2e2f9c66aed2cddb70"
+    }
+  ],
+  "seed": 42,
+  "object_ratios": [
+    0.7,
+    0.2,
+    0.1
+  ],
+  "rows": {
+    "train": 167522,
+    "valid": 48129,
+    "test": 24332
+  },
+  "objects": {
+    "test": 12894,
+    "train": 90239,
+    "valid": 25783
+  },
+  "rejected_rows": 0,
+  "pca_fit_rows": 167522
+}

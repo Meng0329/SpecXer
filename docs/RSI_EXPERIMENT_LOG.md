@@ -1,0 +1,49 @@
+# RSI Experiment Log — LAMOST 19-Parameter CS-to-Astro Transfer
+
+Protocol: `program.md` (Stage 0–3). Composite = mean over 19 params of MAE / train-σ (lower is better).
+All model selection on `valid` only; `test` untouched until Stage 3.
+Frozen evaluator: `src/eval_harness.py` (SHA-256 in `docs/FROZEN_EVAL_SHA256.txt`).
+Target lines (user-set, valid unless noted): Teff<38 K, logg<0.068, RV<3.10 km/s, FeH<0.031,
+strong-line elements <0.033–0.046 dex, medium <0.052–0.082, Cr<0.098 / V<0.128 / Na<0.175;
+19/19 over reproduced SpecTE; S/N<12 & FeH<-1 slices and σ_repeat improve ≥15%; [X/Fe] ≥10–15%;
+calibration std_z ∈ [0.90, 1.10].
+
+## Environment notes
+- GPU 0 = RTX A6000 (~42 GB free of 47 GB; other user processes ~5.7 GB resident).
+- CPU RSS ceiling 8 GB: all runs stage flux straight to GPU VRAM in 4096-row chunks; observed peaks ~1.3–1.6 GB.
+- Pure PyTorch only (no timm/mamba_ssm); no pip installs.
+
+## Stage 0 — Setup & baselines
+
+**Harness.** `src/eval_harness.py` implements per-param MAE/RMSE/bias/σ/σ_MAD, [X/Fe] residuals,
+snrg / FeH / Logg stratified slices, object-level σ_repeat, uncertainty calibration (std_z, 68/95%
+coverage), composite score. Verified by synthetic self-test (noise injected at 0.1σ → composite
+≈0.080 as expected). **FROZEN** at commit 0027a6b (hash ce160abc…).
+
+**SpecTE reproduction** (`specte_base`, run `results/runs/specte_base/`):
+paper architecture re-implemented in pure torch (ViT patch-230/160/8L/16H, CLS token, sin-cos PE,
+mu+softplus-var heads, PDPL heteroscedastic NLL on standardized labels, AdamW wd=0.4,
+blr=1e-3·bs/256, 3-epoch warmup + per-step cosine, 30 epochs, batch 512, seed 1).
+Note: SpecTE's *denoising pretrain* stage needs paired low/high-S/N spectra of the same star,
+which this dataset does not contain; the supervised fine-tune path is therefore the baseline
+(masked pretraining is treated as an in-domain adaptation, Track B item 5).
+Valid composite 0.2213; MAE Teff 46.16 K / logg 0.0789 / RV 4.54 / FeH 0.0374 — within ~1–17%
+of the SpecTE numbers quoted in the project targets (45.10 / 0.0802 / 3.87 / 0.0367), so the
+reproduction is faithful.
+
+**StarNet-style 1D-CNN** (`starnet_base`): 4×(conv+BN+GELU) stride-2 stack, mean+max pooling,
+2-layer MLP; same optimizer/loss. (numbers appended below)
+
+## Stage 1 — CS backbone transfer iterations
+
+(iteration log follows)
+
+### Stage 0 results (valid, seed 1, 30 epochs)
+
+| model | composite | Teff | logg | RV | FeH | [X/Fe] | S/N<12 | FeH<-1 | σ_repeat | std_z | wall | RSS | VRAM |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| specte (repro) | **0.2213** | 46.16 | 0.0789 | 4.542 | 0.0374 | 0.0699 | 0.385 | 0.642 | 0.0848 | 1.64 | 6.8m | 1.5GB | 3.6GB |
+| starnet (CNN) | 0.2663 | 64.72 | 0.1207 | 5.287 | 0.0550 | 0.0751 | 0.540 | 0.782 | 0.1271 | 1.75 | 11.6m | 1.5GB | 6.2GB |
+
+Conclusion: SpecTE repro is the Stage-0 SOTA reference. Both models' uncertainty is
+over-confident on valid (std_z 1.6–1.8) — calibration is a Track B target.

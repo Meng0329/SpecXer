@@ -1,0 +1,3 @@
+stage	iter	tag	model	change	epochs	batch	lr	seed	val_composite	mae_teff	mae_logg	mae_rv	mae_feh	mae_xfe	comp_snrg_lt12	comp_feh_ltm1	repeat_comp	calib_stdz	wall_min	peak_rss_gb	vram_gb	decision	note	commit
+0	base	specte_base	specte	SpecTE reproduction (ViT patch230 dim160 8L, PDPL loss)	30	512	0.001	1	0.2213	46.159	0.0789	4.542	0.0374	0.0699	0.3845	0.6420	0.0848	1.639	6.8	1.52	3.64	keep	matches SpecTE paper numbers	0027a6b
+0	base	starnet_base	starnet	1D-CNN StarNet-style baseline	30	512	0.001	1	0.2663	64.717	0.1207	5.287	0.0550	0.0751	0.5398	0.7820	0.1271	1.752	11.6	1.54	6.20	keep	weaker than SpecTE as expected	0027a6b

@@ -1,0 +1,59 @@
+[starnet_base] model=starnet params=0.90M n_train=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.01 rss0=0.56GB
+[starnet_base] epoch   1 loss 0.5706 comp 0.4483 lr 6.67e-04 20s rss 1.44GB
+[starnet_base] epoch   2 loss -0.3626 comp 0.3509 lr 1.33e-03 20s rss 1.54GB
+[starnet_base] epoch   3 loss -0.4420 comp 0.3314 lr 2.00e-03 20s rss 1.54GB
+[starnet_base] epoch   4 loss -0.5602 comp 0.3144 lr 1.99e-03 20s rss 1.54GB
+[starnet_base] epoch   5 loss -0.6426 comp 0.3086 lr 1.97e-03 20s rss 1.54GB
+[starnet_base] epoch   6 loss -0.6939 comp 0.3217 lr 1.94e-03 20s rss 1.54GB
+[starnet_base] epoch   7 loss -0.7376 comp 0.3010 lr 1.89e-03 20s rss 1.54GB
+[starnet_base] epoch   8 loss -0.7633 comp 0.2871 lr 1.84e-03 20s rss 1.54GB
+[starnet_base] epoch   9 loss -0.8113 comp 0.2984 lr 1.77e-03 20s rss 1.54GB
+[starnet_base] epoch  10 loss -0.8388 comp 0.2798 lr 1.69e-03 20s rss 1.54GB
+[starnet_base] epoch  11 loss -0.8670 comp 0.2897 lr 1.60e-03 20s rss 1.54GB
+[starnet_base] epoch  12 loss -0.8967 comp 0.2736 lr 1.50e-03 22s rss 1.54GB
+[starnet_base] epoch  13 loss -0.9266 comp 0.2809 lr 1.40e-03 22s rss 1.54GB
+[starnet_base] epoch  14 loss -0.9519 comp 0.2777 lr 1.29e-03 23s rss 1.54GB
+[starnet_base] epoch  15 loss -0.9754 comp 0.2898 lr 1.18e-03 20s rss 1.54GB
+[starnet_base] epoch  16 loss -1.0024 comp 0.2771 lr 1.06e-03 20s rss 1.54GB
+[starnet_base] epoch  17 loss -1.0231 comp 0.2706 lr 9.45e-04 20s rss 1.54GB
+[starnet_base] epoch  18 loss -1.0473 comp 0.2749 lr 8.30e-04 21s rss 1.54GB
+[starnet_base] epoch  19 loss -1.0681 comp 0.2709 lr 7.17e-04 20s rss 1.54GB
+[starnet_base] epoch  20 loss -1.0945 comp 0.2738 lr 6.08e-04 20s rss 1.54GB
+[starnet_base] epoch  21 loss -1.1193 comp 0.2705 lr 5.04e-04 20s rss 1.54GB
+[starnet_base] epoch  22 loss -1.1350 comp 0.2665 lr 4.07e-04 20s rss 1.54GB
+[starnet_base] epoch  23 loss -1.1582 comp 0.2673 lr 3.18e-04 20s rss 1.54GB
+[starnet_base] epoch  24 loss -1.1747 comp 0.2666 lr 2.39e-04 20s rss 1.54GB
+[starnet_base] epoch  25 loss -1.1900 comp 0.2665 lr 1.69e-04 20s rss 1.54GB
+[starnet_base] epoch  26 loss -1.2053 comp 0.2666 lr 1.11e-04 20s rss 1.54GB
+[starnet_base] epoch  27 loss -1.2157 comp 0.2663 lr 6.53e-05 20s rss 1.54GB
+[starnet_base] epoch  28 loss -1.2241 comp 0.2668 lr 3.20e-05 20s rss 1.54GB
+[starnet_base] epoch  29 loss -1.2295 comp 0.2664 lr 1.18e-05 20s rss 1.54GB
+[starnet_base] epoch  30 loss -1.2330 comp 0.2665 lr 5.00e-06 20s rss 1.54GB
+[starnet_base] DONE best composite=0.2663 wall=11.6min rss=1.54GB vram=6.20GB
+== eval [valid] n=48129 composite=0.2663 ==
+param      MAE      RMSE      bias      std     sigMAD
+RV          5.2871   11.9593   -0.2773   11.9562    4.3008
+Teff[K]    64.7175  121.2495    5.4716  121.1272   50.2873
+Logg        0.1207    0.2330    0.0142    0.2326    0.0883
+FeH         0.0550    0.0966    0.0081    0.0963    0.0452
+CH          0.0646    0.1116    0.0067    0.1114    0.0577
+NH          0.1217    0.1985    0.0043    0.1984    0.0954
+OH          0.0741    0.1157    0.0057    0.1156    0.0685
+NaH         0.2247    0.3546    0.0095    0.3545    0.1832
+MgH         0.0542    0.0900    0.0045    0.0899    0.0490
+AlH         0.0706    0.1203    0.0076    0.1201    0.0645
+SiH         0.0564    0.0940    0.0049    0.0939    0.0499
+SH          0.0805    0.1230    0.0037    0.1229    0.0791
+KH          0.0869    0.1463    0.0054    0.1462    0.0838
+CaH         0.0590    0.0973    0.0060    0.0972    0.0530
+TiH         0.1077    0.1708    0.0082    0.1706    0.0899
+VH          0.1638    0.2497    0.0055    0.2497    0.1573
+CrH         0.1326    0.2291    0.0134    0.2287    0.1077
+MnH         0.0755    0.1296    0.0107    0.1292    0.0639
+NiH         0.0611    0.1041    0.0068    0.1039    0.0536
+[X/Fe] MAE mean=0.0751  sigma_MAD mean=0.0654
+[snrg] <12: comp=0.540 n=3737 | 12-30: comp=0.348 n=7632 | 30-60: comp=0.246 n=10517 | 60-120: comp=0.212 n=13720 | >=120: comp=0.211 n=12523
+[feh] <-1.0: comp=0.782 n=887 | -1.0..-0.5: comp=0.362 n=5337 | -0.5..0.0: comp=0.253 n=28833 | >0.0: comp=0.222 n=13072
+[logg] giant_lt3.8: comp=0.237 n=28455 | dwarf_ge3.8: comp=0.309 n=19674
+[repeat] n_obj=11191 composite=0.1271 sig_rep(FeH)=0.0403
+[calib] mean_std_z=1.752 cov68=0.580 cov95=0.830
