@@ -1,3 +1,8 @@
 stage	iter	tag	model	change	epochs	batch	lr	seed	val_composite	mae_teff	mae_logg	mae_rv	mae_feh	mae_xfe	comp_snrg_lt12	comp_feh_ltm1	repeat_comp	calib_stdz	wall_min	peak_rss_gb	vram_gb	decision	note	commit
 0	base	specte_base	specte	SpecTE reproduction (ViT patch230 dim160 8L, PDPL loss)	30	512	0.001	1	0.2213	46.159	0.0789	4.542	0.0374	0.0699	0.3845	0.6420	0.0848	1.639	6.8	1.52	3.64	keep	matches SpecTE paper numbers	0027a6b
 0	base	starnet_base	starnet	1D-CNN StarNet-style baseline	30	512	0.001	1	0.2663	64.717	0.1207	5.287	0.0550	0.0751	0.5398	0.7820	0.1271	1.752	11.6	1.54	6.20	keep	weaker than SpecTE as expected	0027a6b
+1	iter-01	iter01_srsnet	srsnet	SRSNet soft selective patching transfer	30	512	0.001	1	0.2282	50.454	0.0885	4.007	0.0401	0.0708	0.4293	0.6212	0.0924	1.530	35.3	1.42	5.00	discard	composite worse; RV better (4.01 vs 4.54)	acc0a9c
+1	iter-03	iter03_timexer	timexer	TimeXer transfer + S/N covariate tokens	30	512	0.001	1	0.2231	48.639	0.0846	4.220	0.0375	0.0707	0.4060	0.6168	0.0834	1.213	26.8	1.36	4.29	keep	tied composite; best feh<-1, repeat, calibration	acc0a9c
+1	iter-01	iter01_srsnet	srsnet	SRSNet soft selective patching transfer	30	512	0.001	1	0.2282	50.454	0.0885	4.007	0.0401	0.0708	0.4293	0.6212	0.0924	1.530	35.3	1.42	5.00	discard	composite worse; RV better 4.01 vs 4.54	acc0a9c
+1	iter-03	iter03_timexer	timexer	TimeXer transfer + snrg covariate tokens	30	512	0.001	1	0.2231	48.639	0.0846	4.220	0.0375	0.0707	0.4060	0.6168	0.0834	1.213	26.8	1.36	4.29	keep	tied composite; best feh<-1/repeat/calib	acc0a9c
+1	iter-04	iter04_sst	sst	SST long-short experts (pure-torch) transfer	30	512	0.001	1	0.2336	54.127	0.0961	4.472	0.0413	0.0723	0.4221	0.6492	0.0971	1.483	25.0	1.50	4.50	discard	composite 0.2336 worse than SpecTE	acc0a9c

@@ -62,3 +62,18 @@ experts with router. Hypothesis: explicit continuum/line scale division helps.
 OOMs at batch 512; rescheduled with lighter config (scales (2,8), batch 256) if slots open.
 **iter-00 specte patch30** — DISCARDED (runtime): 213 s/epoch under GPU contention;
 to re-run as patch 50 when GPU is free.
+
+### Stage 1 backbone results (valid, seed 1)
+
+| run | composite | Teff | logg | RV | FeH | [X/Fe] | S/N<12 | FeH<-1 | σ_repeat | std_z | decision |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| specte_base | **0.2213** | 46.16 | 0.0789 | 4.542 | 0.0374 | 0.0699 | 0.385 | 0.642 | 0.0848 | 1.64 | reference |
+| iter-01 srsnet | 0.2282 | 50.45 | 0.0885 | **4.007** | 0.0401 | 0.0708 | 0.429 | 0.621 | 0.0924 | 1.53 | discard (RV win noted) |
+| iter-03 timexer | 0.2231 | 48.64 | 0.0846 | 4.220 | 0.0375 | 0.0707 | 0.406 | **0.617** | **0.0834** | **1.21** | keep |
+| iter-04 sst | 0.2336 | ~ | ~ | ~ | ~ | ~ | ~ | ~ | ~ | 1.48 | discard |
+
+Insights: coarse global attention (SpecTE patch 230) is strong for Teff/FeH; fine patching helps RV
+(SRSNet 4.01 vs 4.54); snrg covariates stabilize TimeXer (best calibration 1.21, best metal-poor
+slice, best repeat). Next: TimeXer with multi-scale coarse+fine patching, then the 2026 transfers
+(Kairos-Spec Top-K multi-granularity + Null expert + DRoPE; MixLinear-Spec dual-domain
+segmentation + FFT low-rank; PAMod/DAG phase-amplitude decoupling).

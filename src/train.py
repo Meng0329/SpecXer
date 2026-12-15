@@ -340,10 +340,19 @@ def main(argv=None):
         "args": vars(args), "n_params": n_params,
         "wall_min": wall_min, "peak_rss_gb": peak_rss,
         "vram_peak_gb": vram_gb, "history": history, "best_valid": best,
-        "n_cov": 6 if args.covariates else 0, "cov_stats": cov_stats,
+        "n_cov": 6 if args.covariates else 0,
+        "cov_stats": None if cov_stats is None else
+            {"mean": cov_stats[0].tolist(), "std": cov_stats[1].tolist()},
     }
+    def _json_default(o):
+        if hasattr(o, "tolist"):
+            return o.tolist()
+        if hasattr(o, "item"):
+            return o.item()
+        return str(o)
+
     with open(os.path.join(out_dir, "metrics.json"), "w") as f:
-        json.dump(summary, f, indent=1)
+        json.dump(summary, f, indent=1, default=_json_default)
     print(f"[{tag}] DONE best composite={best_comp:.4f} "
           f"wall={wall_min:.1f}min rss={peak_rss:.2f}GB vram={vram_gb:.2f}GB", flush=True)
     if best is not None:

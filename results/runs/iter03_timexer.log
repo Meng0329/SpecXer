@@ -8,3 +8,47 @@
 [iter03_timexer] epoch   7 loss -0.8257 comp 0.2519 lr 1.89e-03 50s rss 1.36GB
 [iter03_timexer] epoch   8 loss -0.8544 comp 0.2468 lr 1.84e-03 54s rss 1.36GB
 [iter03_timexer] epoch   9 loss -0.8760 comp 0.2517 lr 1.77e-03 54s rss 1.36GB
+[iter03_timexer] epoch  10 loss -0.8952 comp 0.2439 lr 1.69e-03 54s rss 1.36GB
+[iter03_timexer] epoch  11 loss -0.9130 comp 0.2379 lr 1.60e-03 54s rss 1.36GB
+[iter03_timexer] epoch  12 loss -0.9342 comp 0.2363 lr 1.50e-03 54s rss 1.36GB
+[iter03_timexer] epoch  13 loss -0.9513 comp 0.2509 lr 1.40e-03 54s rss 1.36GB
+[iter03_timexer] epoch  14 loss -0.9644 comp 0.2327 lr 1.29e-03 54s rss 1.36GB
+[iter03_timexer] epoch  15 loss -0.9838 comp 0.2461 lr 1.18e-03 55s rss 1.36GB
+[iter03_timexer] epoch  16 loss -0.9981 comp 0.2312 lr 1.06e-03 54s rss 1.36GB
+[iter03_timexer] epoch  17 loss -1.0132 comp 0.2310 lr 9.45e-04 55s rss 1.36GB
+[iter03_timexer] epoch  18 loss -1.0293 comp 0.2291 lr 8.30e-04 54s rss 1.36GB
+[iter03_timexer] epoch  19 loss -1.0445 comp 0.2296 lr 7.17e-04 54s rss 1.36GB
+[iter03_timexer] epoch  20 loss -1.0597 comp 0.2278 lr 6.08e-04 54s rss 1.36GB
+[iter03_timexer] epoch  21 loss -1.0730 comp 0.2291 lr 5.04e-04 54s rss 1.36GB
+[iter03_timexer] epoch  22 loss -1.0849 comp 0.2264 lr 4.07e-04 54s rss 1.36GB
+[iter03_timexer] epoch  23 loss -1.0984 comp 0.2254 lr 3.18e-04 54s rss 1.36GB
+[iter03_timexer] epoch  24 loss -1.1103 comp 0.2251 lr 2.39e-04 55s rss 1.36GB
+[iter03_timexer] epoch  25 loss -1.1197 comp 0.2245 lr 1.69e-04 55s rss 1.36GB
+[iter03_timexer] epoch  26 loss -1.1282 comp 0.2243 lr 1.11e-04 54s rss 1.36GB
+[iter03_timexer] epoch  27 loss -1.1359 comp 0.2237 lr 6.53e-05 54s rss 1.36GB
+[iter03_timexer] epoch  28 loss -1.1414 comp 0.2233 lr 3.20e-05 55s rss 1.36GB
+[iter03_timexer] epoch  29 loss -1.1448 comp 0.2231 lr 1.18e-05 54s rss 1.36GB
+[iter03_timexer] epoch  30 loss -1.1472 comp 0.2231 lr 5.00e-06 36s rss 1.36GB
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/mzb/lamost/src/train.py", line 349, in <module>
+    if best is not None:
+    ^^^^^^
+  File "/data/mzb/lamost/src/train.py", line 340, in main
+    "args": vars(args), "n_params": n_params,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/usr/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable

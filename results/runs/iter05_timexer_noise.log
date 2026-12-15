@@ -1,0 +1,5 @@
+[iter05_timexer_noise] model=timexer params=1.08M n_fit=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter05_timexer_noise] epoch   1 loss 0.0537 comp 0.3398 lr 6.67e-04 34s rss 1.31GB
+[iter05_timexer_noise] epoch   2 loss -0.5383 comp 0.3067 lr 1.33e-03 36s rss 1.36GB
+[iter05_timexer_noise] epoch   3 loss -0.6339 comp 0.2881 lr 2.00e-03 36s rss 1.36GB
+[iter05_timexer_noise] epoch   4 loss -0.6815 comp 0.2670 lr 1.99e-03 36s rss 1.37GB
