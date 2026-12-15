@@ -228,3 +228,18 @@ clip) and added src/recalibrate.py to repair finished runs from best.pt + saved 
 | iter-14 dual-grid | 1.424 | 1.000 | 0.784 | valid-tuned (no holdout) |
 
 Calibration target [0.90, 1.10] is met by the fixed code path.
+
+### iter-16 — patch30 backbone + same-star pretrain + consistency, 60 ep (keep, 0.2150)
+
+| | iter-11 (patch30, plain 40ep) | iter-16 (+pretrain +consistency 60ep) |
+|---|---|---|
+| composite | 0.2174 | **0.2150** |
+| Teff | 45.07 | **44.16** |
+| RV | 3.765 | 3.675 |
+| FeH<-1 | 0.582 | **0.5625** |
+| σ_repeat | 0.0779 | **0.0768** |
+| std_z | 1.000 | 1.002 (recal) |
+
+Pretraining + consistency + longer schedule delivers a consistent -0.0024 on the
+fine-patch backbone, matching the dual-grid iter-14 (0.2154). Two best single models
+now: dual-grid (RV 3.563) and pretrain+cons (Teff 44.16, best metal-poor + repeat).
