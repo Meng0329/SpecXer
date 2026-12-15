@@ -12,6 +12,7 @@ from .sst import SSTNet
 from .kairos import KairosSpec
 from .mixlinear import MixLinearSpec
 from .pamod import PAModSpec
+from .rvalign import RVAlignNet
 
 REGISTRY = {
     "specte": SpecTE,
@@ -25,6 +26,7 @@ REGISTRY = {
     "kairos": KairosSpec,
     "mixlinear": MixLinearSpec,
     "pamod": PAModSpec,
+    "rvalign": RVAlignNet,
 }
 
 
