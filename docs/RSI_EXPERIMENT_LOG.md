@@ -277,3 +277,35 @@ BUT RV 4.856 vs 3.56 — the small conv front-end that drives the warp is far we
 RV than the transformer trunk it replaced for that output. Net composite 0.2162.
 Follow-up queued (iter19b): keep the warp driven by the conv estimate, but read RV
 from the trunk operating on the ALIGNED spectrum.
+
+## Error-structure analysis: where the remaining error lives (2026-12-16)
+
+Per-parameter composite contribution (iter16b, mae_p/σ_train): NaH 0.433, VH 0.417,
+CrH 0.319, SH 0.317, TiH 0.289 … vs Teff 0.082, RV 0.082. **Weak lines are 29% of
+composite** — the single largest block, and the reason iter-20 upweights them.
+
+S/N decomposition (valid, iter16b): Teff/RV/FeH are strongly noise-limited (Teff
+114.9 K at S/N<12 → 33.7 K at 60-120). **Na/V/Cr are NOT**: Na MAE is flat
+0.20-0.23 across all S/N bins (even S/N>120: 0.2155); Cr flat 0.11-0.12; V only mildly
+S/N-dependent. Their errors are a systematic floor, not photon noise.
+
+Post-hoc mu recalibration tested and rejected: Na pred/true slope 0.497, V 0.596,
+Cr 0.686 (heavy shrinkage), but affine de-shrink fitted on valid makes MAE WORSE
+everywhere (composite 0.2145 → 0.2409) — shrinkage toward the conditional median is
+MAE-optimal given the label noise. Constant median-shift also gains nothing
+(0.2144). Conclusion: the weak-line floor is label noise; only better
+denoising/consistency can cut it, not post-processing.
+
+Mandatory-target audit (5-run ensemble vs reproduced SpecTE, valid):
+- 19/19 parameters beaten ✅ (composite 0.2090 vs 0.2213)
+- S/N<12: 0.3549 vs 0.3849 = **7.8%** (need ≥15%) ← biggest gap
+- FeH<-1: 0.5465 vs 0.6348 = **13.9%** (need ≥15%)
+- σ_repeat: 0.1538 vs 0.1778 = **13.5%** (need ≥15%)
+- calibration std_z 1.01 ✅
+
+Two targeted runs queued to close the stratified gaps (new `--low-snr-weight`
+per-sample upweight feature, commit b4c218b):
+- iter21_repeat15 (GPU1, after iter19b): repeat-lambda 0.05 → 0.15, else iter16b recipe.
+- iter22_lsnrw3 (GPU0, after iter20): low-S/N rows (snrg<12, 8% of train) ×3 loss weight.
+Also fixed a latent bug: GPU0 queue waited for a "DONE" marker the training log never
+writes; all queue waits now use the final `[calib]` line.
