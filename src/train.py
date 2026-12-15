@@ -87,6 +87,9 @@ def parse_args(argv=None):
                    help="per-sample loss multiplier for snrg < --low-snr-cut")
     p.add_argument("--low-snr-cut", type=float, default=12.0,
                    help="snrg threshold defining the low-S/N upweighted group")
+    p.add_argument("--feh-weight", type=float, default=1.0,
+                   help="per-sample loss multiplier for FeH < --feh-cut (metal-poor regime)")
+    p.add_argument("--feh-cut", type=float, default=-1.0)
     p.add_argument("--param-weights", default="",
                    help="per-target loss weight: csv of 19 floats or 'NaH=3,VH=3'")
     p.add_argument("--covariates", action="store_true",
@@ -297,6 +300,16 @@ def main(argv=None):
         snrw = row_w.to(device)[fit_idx]
         print(f"[{tag}] low-S/N upweight: w={args.low_snr_weight} for snrg<{args.low_snr_cut} "
               f"({int((snrw != 1.0).sum())}/{n_fit} fit rows)", flush=True)
+    if args.feh_weight != 1.0:
+        feh_col = torch.as_tensor(np.asarray(meta_tr["labels"])[:, dm.TARGETS.index("FeH")])
+        fw = torch.ones(len(meta_tr["snrg"]))
+        fw[feh_col < args.feh_cut] = args.feh_weight
+        if snrw is None:
+            snrw = fw.to(device)[fit_idx]
+        else:
+            snrw = snrw * fw.to(device)[fit_idx]
+        print(f"[{tag}] metal-poor upweight: w={args.feh_weight} for FeH<{args.feh_cut} "
+              f"({int((fw != 1.0).sum())} rows)", flush=True)
     raw_model = model
     if ddp:
         model = nn.parallel.DistributedDataParallel(
