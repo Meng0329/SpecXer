@@ -1,0 +1,16 @@
+# Large data / arrays / checkpoints
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+# Reference PDFs and third-party repos (already on disk, not ours)
+docs/paper/*.pdf
+docs/experiment/
+# Python
+__pycache__/
+*.pyc
+# Run artifacts (keep metrics json, drop checkpoints/preds)
+results/runs/**/best.pt
+results/runs/**/final.pt
+results/runs/**/*.npy
