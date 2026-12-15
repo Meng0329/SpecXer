@@ -246,3 +246,10 @@ Calibration target [0.90, 1.10] is met by the fixed code path.
 Pretraining + consistency + longer schedule delivers a consistent -0.0024 on the
 fine-patch backbone, matching the dual-grid iter-14 (0.2154). Two best single models
 now: dual-grid (RV 3.563) and pretrain+cons (Teff 44.16, best metal-poor + repeat).
+
+### iter-17 — per-scale local pre-encoding (discard, 0.2170)
+
+Hypothesis: the joint dual-grid stack dilutes the coarse tokens; pre-encoding each scale
+in isolation (2 local layers each) then fusing should recover coarse strengths.
+Result: 0.2170 (RV 3.683, Teff 44.90) — beats single-grid iter-11 (0.2174) but not joint
+dual-grid iter-14 (0.2154). Dilution is not the limiting factor; keep as ensemble member.
