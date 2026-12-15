@@ -76,6 +76,11 @@ def parse_args(argv=None):
     p.add_argument("--noise-aug", type=float, default=0.0,
                    help="per-pixel prob of adding N(0, noise_scale^2) after warmup (SpecTE-style)")
     p.add_argument("--noise-scale", type=float, default=1.0)
+    p.add_argument("--snr-aug-lo", type=float, default=0.0,
+                   help="if >0, additionally add broadband noise to every pixel with "
+                        "per-sample sigma = 1/snr_t, snr_t ~ loguniform(lo, --snr-aug-hi) "
+                        "(simulates low-S/N observations; targets the S/N<12 slice)")
+    p.add_argument("--snr-aug-hi", type=float, default=80.0)
     p.add_argument("--init-from", default=None,
                    help="pretrained trunk checkpoint (src/pretrain_masked.py)")
     p.add_argument("--low-snr-weight", type=float, default=1.0,
@@ -354,6 +359,12 @@ def main(argv=None):
             if args.noise_aug > 0 and epoch > args.warmup_epochs:
                 corrupt = torch.rand_like(x) < args.noise_aug
                 x = x + corrupt * torch.randn_like(x) * args.noise_scale
+            if args.snr_aug_lo > 0 and epoch > args.warmup_epochs:
+                u = torch.rand(x.shape[0], device=x.device)
+                snr_t = torch.exp(
+                    math.log(args.snr_aug_lo)
+                    + u * (math.log(args.snr_aug_hi) - math.log(args.snr_aug_lo)))
+                x = x + torch.randn_like(x) / snr_t[:, None]
             mu, var = model(x, Covtr[idx] if Covtr is not None else None)
             if args.student_t:
                 loss = student_t_nll(y, mu, var, log_nu, param_weights, sw=snrw[shard] if snrw is not None else None)
