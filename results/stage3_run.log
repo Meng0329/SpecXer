@@ -1,0 +1,34 @@
+=== Stage 3 test replay 2026年 12月 16日 星期三 10:56:17 CST ===
+--- torch baselines ---
+[stage3] specte_base
+  specte_base test composite 0.2219
+[stage3] specte_pretr_fair
+  specte_pretr_fair test composite 0.2219
+[stage3] srsnet_fair
+  srsnet_fair test composite 0.2215
+[stage3] stargru_fair
+  stargru_fair test composite 0.2530
+[stage3] starnet_base
+  starnet_base test composite 0.2669
+--- main single model: 3 seeds ---
+[stage3] iter26_mpoor3_s1
+  iter26_mpoor3_s1 test composite 0.2136
+[stage3] iter23_mpoor3
+  iter23_mpoor3 test composite 0.2138
+[stage3] iter27_mpoor3_s3
+  iter27_mpoor3_s3 test composite 0.2143
+--- non-torch baselines ---
+[calib] mean_std_z=1.494 cov68=0.703 cov95=0.891
+[gbdt-test] composite=0.2690
+[calib] mean_std_z=1.020 cov68=0.791 cov95=0.944
+[cannon-test] composite=0.7597
+--- export plot data ---
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/mzb/lamost/src/export_for_plots.py", line 166, in <module>
+    main()
+  File "/data/mzb/lamost/src/export_for_plots.py", line 69, in main
+    "mu": round(pp[t]["mu"], 5),
+                ~~~~~^^^^^^
+KeyError: 'mu'

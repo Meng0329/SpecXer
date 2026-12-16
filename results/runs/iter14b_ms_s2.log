@@ -1,0 +1,90 @@
+[iter14b_ms_s2] calib holdout 8448 rows / 4511 objects
+[iter14b_ms_s2] model=timexer_ms params=2.55M n_fit=159074 batch=512 steps/epoch=311 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter14b_ms_s2] epoch   1 loss 1.2811 comp 0.3556 lr 6.67e-04 31s rss 1.36GB
+[iter14b_ms_s2] epoch   2 loss 0.3375 comp 0.2731 lr 1.33e-03 48s rss 1.47GB
+[iter14b_ms_s2] epoch   3 loss 0.1945 comp 0.2650 lr 2.00e-03 41s rss 1.47GB
+[iter14b_ms_s2] epoch   4 loss 0.1393 comp 0.2649 lr 2.00e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch   5 loss 0.0766 comp 0.2486 lr 1.99e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch   6 loss 0.0417 comp 0.2415 lr 1.99e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch   7 loss 0.0094 comp 0.2410 lr 1.98e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch   8 loss -0.0123 comp 0.2407 lr 1.96e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch   9 loss -0.0319 comp 0.2393 lr 1.95e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  10 loss -0.0450 comp 0.2391 lr 1.93e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  11 loss -0.0577 comp 0.2378 lr 1.90e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  12 loss -0.0681 comp 0.2340 lr 1.88e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  13 loss -0.0815 comp 0.2393 lr 1.85e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  14 loss -0.0937 comp 0.2334 lr 1.82e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  15 loss -0.1006 comp 0.2360 lr 1.79e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  16 loss -0.1111 comp 0.2313 lr 1.75e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  17 loss -0.1199 comp 0.2398 lr 1.72e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  18 loss -0.1301 comp 0.2325 lr 1.68e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  19 loss -0.1365 comp 0.2288 lr 1.64e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  20 loss -0.1457 comp 0.2293 lr 1.59e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  21 loss -0.1532 comp 0.2283 lr 1.55e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  22 loss -0.1614 comp 0.2308 lr 1.50e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  23 loss -0.1690 comp 0.2258 lr 1.45e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  24 loss -0.1787 comp 0.2249 lr 1.40e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  25 loss -0.1881 comp 0.2282 lr 1.35e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  26 loss -0.1942 comp 0.2250 lr 1.30e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  27 loss -0.2041 comp 0.2248 lr 1.25e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  28 loss -0.2111 comp 0.2248 lr 1.19e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  29 loss -0.2198 comp 0.2279 lr 1.14e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  30 loss -0.2300 comp 0.2229 lr 1.09e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  31 loss -0.2371 comp 0.2225 lr 1.03e-03 32s rss 1.47GB
+[iter14b_ms_s2] epoch  32 loss -0.2461 comp 0.2226 lr 9.75e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  33 loss -0.2568 comp 0.2229 lr 9.20e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  34 loss -0.2656 comp 0.2216 lr 8.66e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  35 loss -0.2733 comp 0.2200 lr 8.11e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  36 loss -0.2807 comp 0.2216 lr 7.58e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  37 loss -0.2901 comp 0.2213 lr 7.05e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  38 loss -0.2980 comp 0.2198 lr 6.53e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  39 loss -0.3055 comp 0.2189 lr 6.02e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  40 loss -0.3146 comp 0.2194 lr 5.52e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  41 loss -0.3236 comp 0.2196 lr 5.04e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  42 loss -0.3317 comp 0.2179 lr 4.57e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  43 loss -0.3390 comp 0.2182 lr 4.12e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  44 loss -0.3464 comp 0.2182 lr 3.69e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  45 loss -0.3532 comp 0.2177 lr 3.27e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  46 loss -0.3602 comp 0.2178 lr 2.88e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  47 loss -0.3672 comp 0.2175 lr 2.50e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  48 loss -0.3741 comp 0.2169 lr 2.15e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  49 loss -0.3797 comp 0.2172 lr 1.83e-04 33s rss 1.47GB
+[iter14b_ms_s2] epoch  50 loss -0.3847 comp 0.2169 lr 1.53e-04 33s rss 1.47GB
+[iter14b_ms_s2] epoch  51 loss -0.3905 comp 0.2165 lr 1.25e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  52 loss -0.3944 comp 0.2167 lr 1.00e-04 32s rss 1.47GB
+[iter14b_ms_s2] epoch  53 loss -0.3984 comp 0.2166 lr 7.84e-05 32s rss 1.47GB
+[iter14b_ms_s2] epoch  54 loss -0.4021 comp 0.2161 lr 5.91e-05 32s rss 1.47GB
+[iter14b_ms_s2] epoch  55 loss -0.4052 comp 0.2161 lr 4.27e-05 32s rss 1.47GB
+[iter14b_ms_s2] epoch  56 loss -0.4085 comp 0.2160 lr 2.92e-05 33s rss 1.47GB
+[iter14b_ms_s2] epoch  57 loss -0.4100 comp 0.2159 lr 1.86e-05 32s rss 1.47GB
+[iter14b_ms_s2] epoch  58 loss -0.4105 comp 0.2159 lr 1.11e-05 32s rss 1.47GB
+[iter14b_ms_s2] epoch  59 loss -0.4117 comp 0.2159 lr 6.52e-06 33s rss 1.47GB
+[iter14b_ms_s2] epoch  60 loss -0.4122 comp 0.2159 lr 5.00e-06 33s rss 1.47GB
+[iter14b_ms_s2] DONE best composite=0.2159 wall=35.1min rss=1.47GB vram=6.08GB
+== eval [valid] n=48129 composite=0.2159 ==
+param      MAE      RMSE      bias      std     sigMAD
+RV          3.6379    9.7155   -0.0781    9.7153    2.6462
+Teff[K]    44.6751   91.0106    3.8781   90.9289   35.4015
+Logg        0.0760    0.1579    0.0050    0.1578    0.0599
+FeH         0.0359    0.0655    0.0023    0.0655    0.0317
+CH          0.0473    0.0827    0.0039    0.0826    0.0443
+NH          0.0995    0.1759    0.0008    0.1759    0.0708
+OH          0.0621    0.0987    0.0050    0.0985    0.0561
+NaH         0.2085    0.3467    0.0408    0.3443    0.1581
+MgH         0.0384    0.0651    0.0025    0.0651    0.0366
+AlH         0.0529    0.0911    0.0038    0.0910    0.0503
+SiH         0.0398    0.0677    0.0025    0.0677    0.0372
+SH          0.0713    0.1104    0.0010    0.1104    0.0697
+KH          0.0757    0.1330    0.0088    0.1328    0.0722
+CaH         0.0444    0.0747    0.0016    0.0747    0.0415
+TiH         0.0923    0.1524    0.0018    0.1523    0.0729
+VH          0.1526    0.2382    0.0137    0.2378    0.1420
+CrH         0.1194    0.2171    0.0210    0.2161    0.0935
+MnH         0.0537    0.0949    0.0038    0.0948    0.0482
+NiH         0.0435    0.0752    0.0025    0.0752    0.0404
+[X/Fe] MAE mean=0.0688  sigma_MAD mean=0.0578
+[snrg] <12: comp=0.378 n=3737 | 12-30: comp=0.242 n=7632 | 30-60: comp=0.203 n=10517 | 60-120: comp=0.188 n=13720 | >=120: comp=0.193 n=12523
+[feh] <-1.0: comp=0.571 n=887 | -1.0..-0.5: comp=0.284 n=5337 | -0.5..0.0: comp=0.209 n=28833 | >0.0: comp=0.178 n=13072
+[logg] giant_lt3.8: comp=0.184 n=28455 | dwarf_ge3.8: comp=0.262 n=19674
+[repeat] n_obj=11191 composite=0.0782 sig_rep(FeH)=0.0236
+[calib] mean_std_z=1.010 cov68=0.778 cov95=0.952

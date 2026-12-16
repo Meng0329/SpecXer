@@ -1,0 +1,59 @@
+[iter13_timexer_huber] model=timexer params=1.08M n_fit=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter13_timexer_huber] epoch   1 loss 0.6575 comp 0.3407 lr 6.67e-04 38s rss 1.40GB
+[iter13_timexer_huber] epoch   2 loss 0.0608 comp 0.3076 lr 1.33e-03 37s rss 1.45GB
+[iter13_timexer_huber] epoch   3 loss 0.0419 comp 0.3143 lr 2.00e-03 37s rss 1.46GB
+[iter13_timexer_huber] epoch   4 loss 0.0358 comp 0.2845 lr 1.99e-03 37s rss 1.46GB
+[iter13_timexer_huber] epoch   5 loss 0.0244 comp 0.3103 lr 1.97e-03 37s rss 1.47GB
+[iter13_timexer_huber] epoch   6 loss 0.0183 comp 0.2769 lr 1.94e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch   7 loss 0.0127 comp 0.2623 lr 1.89e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch   8 loss 0.0080 comp 0.2655 lr 1.84e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch   9 loss 0.0034 comp 0.2587 lr 1.77e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch  10 loss -0.0002 comp 0.2569 lr 1.69e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch  11 loss -0.0025 comp 0.2529 lr 1.60e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch  12 loss -0.0064 comp 0.2658 lr 1.50e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch  13 loss -0.0087 comp 0.2522 lr 1.40e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch  14 loss -0.0121 comp 0.2434 lr 1.29e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch  15 loss -0.0143 comp 0.2463 lr 1.18e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch  16 loss -0.0170 comp 0.2467 lr 1.06e-03 37s rss 1.48GB
+[iter13_timexer_huber] epoch  17 loss -0.0203 comp 0.2373 lr 9.45e-04 27s rss 1.48GB
+[iter13_timexer_huber] epoch  18 loss -0.0234 comp 0.2346 lr 8.30e-04 18s rss 1.48GB
+[iter13_timexer_huber] epoch  19 loss -0.0258 comp 0.2331 lr 7.17e-04 18s rss 1.48GB
+[iter13_timexer_huber] epoch  20 loss -0.0285 comp 0.2323 lr 6.08e-04 18s rss 1.48GB
+[iter13_timexer_huber] epoch  21 loss -0.0310 comp 0.2342 lr 5.04e-04 18s rss 1.48GB
+[iter13_timexer_huber] epoch  22 loss -0.0335 comp 0.2292 lr 4.07e-04 18s rss 1.48GB
+[iter13_timexer_huber] epoch  23 loss -0.0354 comp 0.2289 lr 3.18e-04 37s rss 1.48GB
+[iter13_timexer_huber] epoch  24 loss -0.0373 comp 0.2272 lr 2.39e-04 38s rss 1.48GB
+[iter13_timexer_huber] epoch  25 loss -0.0390 comp 0.2270 lr 1.69e-04 38s rss 1.48GB
+[iter13_timexer_huber] epoch  26 loss -0.0402 comp 0.2268 lr 1.11e-04 38s rss 1.48GB
+[iter13_timexer_huber] epoch  27 loss -0.0414 comp 0.2258 lr 6.53e-05 38s rss 1.48GB
+[iter13_timexer_huber] epoch  28 loss -0.0423 comp 0.2254 lr 3.20e-05 38s rss 1.48GB
+[iter13_timexer_huber] epoch  29 loss -0.0428 comp 0.2253 lr 1.18e-05 38s rss 1.48GB
+[iter13_timexer_huber] epoch  30 loss -0.0430 comp 0.2251 lr 5.00e-06 38s rss 1.48GB
+[iter13_timexer_huber] DONE best composite=0.2251 wall=18.2min rss=1.48GB vram=4.31GB
+== eval [valid] n=48129 composite=0.2251 ==
+param      MAE      RMSE      bias      std     sigMAD
+RV          4.4988    8.8446    0.0188    8.8447    4.0949
+Teff[K]    51.5065   96.6175    0.9046   96.6142   44.6198
+Logg        0.0930    0.1764   -0.0025    0.1764    0.0779
+FeH         0.0387    0.0689    0.0013    0.0689    0.0346
+CH          0.0500    0.0856    0.0018    0.0856    0.0472
+NH          0.1031    0.1797   -0.0004    0.1797    0.0773
+OH          0.0642    0.1008    0.0034    0.1007    0.0594
+NaH         0.2121    0.3452    0.0235    0.3444    0.1660
+MgH         0.0406    0.0677    0.0018    0.0676    0.0390
+AlH         0.0558    0.0942    0.0036    0.0941    0.0535
+SiH         0.0420    0.0705    0.0024    0.0704    0.0397
+SH          0.0726    0.1119    0.0006    0.1119    0.0707
+KH          0.0772    0.1342    0.0046    0.1341    0.0748
+CaH         0.0463    0.0771    0.0001    0.0771    0.0433
+TiH         0.0947    0.1550    0.0009    0.1550    0.0762
+VH          0.1542    0.2384    0.0077    0.2383    0.1460
+CrH         0.1216    0.2178    0.0123    0.2174    0.0963
+MnH         0.0569    0.0985    0.0026    0.0984    0.0516
+NiH         0.0456    0.0777    0.0013    0.0777    0.0430
+[X/Fe] MAE mean=0.0709  sigma_MAD mean=0.0614
+[snrg] <12: comp=0.403 n=3737 | 12-30: comp=0.254 n=7632 | 30-60: comp=0.211 n=10517 | 60-120: comp=0.195 n=13720 | >=120: comp=0.199 n=12523
+[feh] <-1.0: comp=0.573 n=887 | -1.0..-0.5: comp=0.293 n=5337 | -0.5..0.0: comp=0.219 n=28833 | >0.0: comp=0.187 n=13072
+[logg] giant_lt3.8: comp=0.194 n=28455 | dwarf_ge3.8: comp=0.270 n=19674
+[repeat] n_obj=11191 composite=0.0851 sig_rep(FeH)=0.0256
+[calib] mean_std_z=1.109 cov68=0.723 cov95=0.936

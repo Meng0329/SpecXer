@@ -1,0 +1,92 @@
+[ablate_no_studentt] calib holdout 8270 rows / 4511 objects
+[ablate_no_studentt] init-from results/pretrain/pretr_star_tx30/trunk.pt: loaded 120 keys (0 head keys re-init)
+[ablate_no_studentt] repeat pairs: 73524
+[ablate_no_studentt] model=timexer params=2.51M n_fit=159252 batch=512 steps/epoch=312 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[ablate_no_studentt] epoch   1 loss -0.0294 comp 0.3347 lr 6.67e-04 60s rss 1.37GB
+[ablate_no_studentt] epoch   2 loss -0.5534 comp 0.3443 lr 1.33e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch   3 loss -0.6053 comp 0.2873 lr 2.00e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch   4 loss -0.6580 comp 0.2889 lr 2.00e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch   5 loss -0.7210 comp 0.2836 lr 1.99e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch   6 loss -0.7603 comp 0.2636 lr 1.99e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch   7 loss -0.7876 comp 0.2721 lr 1.98e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch   8 loss -0.8082 comp 0.2659 lr 1.96e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch   9 loss -0.8343 comp 0.2575 lr 1.95e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  10 loss -0.8531 comp 0.2863 lr 1.93e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  11 loss -0.8640 comp 0.3497 lr 1.90e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  12 loss -0.8663 comp 0.2501 lr 1.88e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  13 loss -0.8931 comp 0.2608 lr 1.85e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  14 loss -0.9032 comp 0.2432 lr 1.82e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  15 loss -0.9158 comp 0.2434 lr 1.79e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  16 loss -0.9231 comp 0.2553 lr 1.75e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  17 loss -0.9357 comp 0.2369 lr 1.72e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  18 loss -0.9406 comp 0.2469 lr 1.68e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  19 loss -0.9571 comp 0.2387 lr 1.64e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  20 loss -0.9606 comp 0.2398 lr 1.59e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  21 loss -0.9713 comp 0.2399 lr 1.55e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  22 loss -0.9820 comp 0.2350 lr 1.50e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  23 loss -0.9929 comp 0.2374 lr 1.45e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  24 loss -0.9991 comp 0.2327 lr 1.40e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  25 loss -1.0020 comp 0.2319 lr 1.35e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  26 loss -1.0148 comp 0.2344 lr 1.30e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  27 loss -1.0230 comp 0.2374 lr 1.25e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  28 loss -1.0358 comp 0.2304 lr 1.19e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  29 loss -1.0436 comp 0.2284 lr 1.14e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  30 loss -1.0532 comp 0.2352 lr 1.09e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  31 loss -1.0589 comp 0.2245 lr 1.03e-03 61s rss 1.49GB
+[ablate_no_studentt] epoch  32 loss -1.0703 comp 0.2273 lr 9.75e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  33 loss -1.0806 comp 0.2289 lr 9.20e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  34 loss -1.0892 comp 0.2270 lr 8.66e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  35 loss -1.0965 comp 0.2328 lr 8.11e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  36 loss -1.1069 comp 0.2230 lr 7.58e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  37 loss -1.1153 comp 0.2267 lr 7.05e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  38 loss -1.1227 comp 0.2242 lr 6.53e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  39 loss -1.1310 comp 0.2225 lr 6.02e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  40 loss -1.1384 comp 0.2234 lr 5.52e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  41 loss -1.1494 comp 0.2219 lr 5.04e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  42 loss -1.1552 comp 0.2207 lr 4.57e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  43 loss -1.1625 comp 0.2198 lr 4.12e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  44 loss -1.1705 comp 0.2210 lr 3.69e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  45 loss -1.1766 comp 0.2202 lr 3.27e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  46 loss -1.1862 comp 0.2195 lr 2.88e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  47 loss -1.1902 comp 0.2183 lr 2.50e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  48 loss -1.1988 comp 0.2190 lr 2.15e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  49 loss -1.2050 comp 0.2183 lr 1.83e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  50 loss -1.2092 comp 0.2187 lr 1.53e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  51 loss -1.2143 comp 0.2181 lr 1.25e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  52 loss -1.2189 comp 0.2175 lr 1.00e-04 61s rss 1.49GB
+[ablate_no_studentt] epoch  53 loss -1.2226 comp 0.2170 lr 7.84e-05 61s rss 1.49GB
+[ablate_no_studentt] epoch  54 loss -1.2268 comp 0.2173 lr 5.91e-05 61s rss 1.49GB
+[ablate_no_studentt] epoch  55 loss -1.2293 comp 0.2168 lr 4.27e-05 61s rss 1.49GB
+[ablate_no_studentt] epoch  56 loss -1.2325 comp 0.2169 lr 2.92e-05 61s rss 1.49GB
+[ablate_no_studentt] epoch  57 loss -1.2340 comp 0.2171 lr 1.86e-05 61s rss 1.49GB
+[ablate_no_studentt] epoch  58 loss -1.2353 comp 0.2169 lr 1.11e-05 61s rss 1.49GB
+[ablate_no_studentt] epoch  59 loss -1.2360 comp 0.2168 lr 6.52e-06 61s rss 1.49GB
+[ablate_no_studentt] epoch  60 loss -1.2370 comp 0.2168 lr 5.00e-06 61s rss 1.49GB
+[ablate_no_studentt] DONE best composite=0.2168 wall=64.2min rss=1.49GB vram=9.30GB
+== eval [valid] n=48129 composite=0.2168 ==
+param      MAE      RMSE      bias      std     sigMAD
+RV          3.7309    9.4202   -0.0012    9.4203    2.8495
+Teff[K]    44.6226   90.5502    1.5718   90.5375   36.0723
+Logg        0.0769    0.1582    0.0040    0.1581    0.0615
+FeH         0.0357    0.0653    0.0013    0.0653    0.0315
+CH          0.0471    0.0822    0.0017    0.0822    0.0439
+NH          0.0995    0.1754   -0.0023    0.1754    0.0714
+OH          0.0622    0.0985    0.0025    0.0985    0.0565
+NaH         0.2142    0.3438    0.0028    0.3438    0.1672
+MgH         0.0381    0.0647    0.0010    0.0647    0.0364
+AlH         0.0531    0.0912    0.0016    0.0912    0.0503
+SiH         0.0397    0.0675    0.0014    0.0675    0.0373
+SH          0.0712    0.1103    0.0006    0.1103    0.0698
+KH          0.0761    0.1323    0.0020    0.1323    0.0725
+CaH         0.0443    0.0747   -0.0001    0.0747    0.0412
+TiH         0.0920    0.1519   -0.0010    0.1519    0.0727
+VH          0.1538    0.2375    0.0012    0.2375    0.1451
+CrH         0.1204    0.2154    0.0071    0.2153    0.0950
+MnH         0.0537    0.0950    0.0016    0.0950    0.0481
+NiH         0.0432    0.0749    0.0009    0.0749    0.0399
+[X/Fe] MAE mean=0.0696  sigma_MAD mean=0.0591
+[snrg] <12: comp=0.382 n=3737 | 12-30: comp=0.240 n=7632 | 30-60: comp=0.204 n=10517 | 60-120: comp=0.190 n=13720 | >=120: comp=0.194 n=12523
+[feh] <-1.0: comp=0.575 n=887 | -1.0..-0.5: comp=0.281 n=5337 | -0.5..0.0: comp=0.211 n=28833 | >0.0: comp=0.179 n=13072
+[logg] giant_lt3.8: comp=0.184 n=28455 | dwarf_ge3.8: comp=0.264 n=19674
+[repeat] n_obj=11191 composite=0.0773 sig_rep(FeH)=0.0233
+[calib] mean_std_z=1.024 cov68=0.767 cov95=0.951

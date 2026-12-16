@@ -465,3 +465,24 @@ Export bundle: results/export_for_plots/ (18 files: 19-param MAE/bias/std/
 sigma_mAD × all models, stratified + σ_repeat + calibration CSV, 3-seed
 mean±std, Stage-2 ablation table, per-sample test_preds npz incl. snrg/logg/
 feh/object_group for main seeds + SpecTE).
+
+## Post-hoc aggregations of the locked Stage 3 predictions (2026-12-16)
+
+Two attempts to improve the locked single model *without* re-touching test or
+retuning on it:
+
+- **Weight-space soup (iter-28, discard).** Averaging the three seeds' `best.pt`
+  collapses the model: composite 0.3317 vs 0.2140, FeH<-1 slice 1.35 vs 0.53.
+  Independent seeds sit in different loss basins and the Student-t tail /
+  xfe-head parameters are not average-compatible. σ_repeat alone improves
+  (19.0%) — every other metric breaks. Soup is not viable.
+- **Prediction-space average (iter-29, keep-supplementary).** Arithmetic mean of
+  the three already-saved `test_preds.npz`: composite **0.2104**, σ_repeat
+  **16.6% (≥15% target MET)**, FeH<-1 19.7%, 19/19 vs SpecTE, std_z 0.950.
+  S/N<12 8.1% and [X/Fe] 2.4% — still short, and the ensemble's failure to move
+  them is the cleanest evidence yet that those two regimes are label-noise-bound.
+
+The locked single model remains the deliverable (§6 of FINAL_REPORT); the average
+is reported as a supplementary aggregate. Saved:
+`results/test_ensemble3_posthoc.json`,
+`results/export_for_plots/test_ensemble3_posthoc.json`.

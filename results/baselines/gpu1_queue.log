@@ -1,0 +1,5 @@
+[queue] iter19 done -> SpecTE star-pair pretrain
+[queue] SpecTE fair finetune (60ep, pretrained)
+[queue] StarGRUNet fair 60ep
+[queue] SRSNet fair 60ep
+[queue] GPU1 fair baselines DONE

@@ -1,0 +1,17 @@
+[pretr_star_tx30] rss0=0.56GB spectra=167522 same-star pairs=45529 (27.2% of train)
+[pretr_star_tx30] epoch  1 rec 1.3230 cons 0.0118 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch  2 rec 1.3022 cons 0.0025 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch  3 rec 1.2779 cons 0.0017 38s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch  4 rec 1.2112 cons 0.0013 36s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch  5 rec 1.1601 cons 0.0010 34s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch  6 rec 1.1080 cons 0.0012 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch  7 rec 1.0415 cons 0.0011 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch  8 rec 1.0055 cons 0.0011 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch  9 rec 0.9796 cons 0.0010 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch 10 rec 0.9620 cons 0.0010 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch 11 rec 0.9487 cons 0.0009 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch 12 rec 0.9388 cons 0.0009 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch 13 rec 0.9397 cons 0.0009 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch 14 rec 0.9353 cons 0.0009 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] epoch 15 rec 0.9323 cons 0.0009 30s rss 1.43GB vram 12.11GB
+[pretr_star_tx30] DONE

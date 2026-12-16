@@ -1,0 +1,89 @@
+[stargru_fair] model=stargru params=0.93M n_fit=167522 batch=512 steps/epoch=328 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[stargru_fair] epoch   1 loss 0.2742 comp 0.5085 lr 6.67e-04 33s rss 1.32GB
+[stargru_fair] epoch   2 loss -0.1430 comp 0.3955 lr 1.33e-03 34s rss 1.43GB
+[stargru_fair] epoch   3 loss -0.3592 comp 0.3527 lr 2.00e-03 34s rss 1.43GB
+[stargru_fair] epoch   4 loss -0.4532 comp 0.3350 lr 2.00e-03 34s rss 1.43GB
+[stargru_fair] epoch   5 loss -0.5329 comp 0.3138 lr 1.99e-03 34s rss 1.43GB
+[stargru_fair] epoch   6 loss -0.5894 comp 0.3027 lr 1.99e-03 34s rss 1.43GB
+[stargru_fair] epoch   7 loss -0.6260 comp 0.2940 lr 1.98e-03 34s rss 1.43GB
+[stargru_fair] epoch   8 loss -0.6567 comp 0.2873 lr 1.96e-03 34s rss 1.43GB
+[stargru_fair] epoch   9 loss -0.6777 comp 0.2825 lr 1.95e-03 34s rss 1.43GB
+[stargru_fair] epoch  10 loss -0.7000 comp 0.2856 lr 1.93e-03 33s rss 1.43GB
+[stargru_fair] epoch  11 loss -0.7154 comp 0.2806 lr 1.90e-03 34s rss 1.43GB
+[stargru_fair] epoch  12 loss -0.7339 comp 0.2833 lr 1.88e-03 33s rss 1.43GB
+[stargru_fair] epoch  13 loss -0.7477 comp 0.2767 lr 1.85e-03 34s rss 1.43GB
+[stargru_fair] epoch  14 loss -0.7586 comp 0.2756 lr 1.82e-03 33s rss 1.43GB
+[stargru_fair] epoch  15 loss -0.7714 comp 0.2779 lr 1.79e-03 34s rss 1.43GB
+[stargru_fair] epoch  16 loss -0.7839 comp 0.2751 lr 1.75e-03 34s rss 1.43GB
+[stargru_fair] epoch  17 loss -0.7934 comp 0.2732 lr 1.72e-03 34s rss 1.43GB
+[stargru_fair] epoch  18 loss -0.8007 comp 0.2714 lr 1.68e-03 34s rss 1.43GB
+[stargru_fair] epoch  19 loss -0.8115 comp 0.2718 lr 1.64e-03 34s rss 1.43GB
+[stargru_fair] epoch  20 loss -0.8205 comp 0.2712 lr 1.59e-03 33s rss 1.43GB
+[stargru_fair] epoch  21 loss -0.8286 comp 0.2666 lr 1.55e-03 34s rss 1.43GB
+[stargru_fair] epoch  22 loss -0.8349 comp 0.2667 lr 1.50e-03 33s rss 1.43GB
+[stargru_fair] epoch  23 loss -0.8453 comp 0.2647 lr 1.45e-03 33s rss 1.43GB
+[stargru_fair] epoch  24 loss -0.8497 comp 0.2719 lr 1.40e-03 33s rss 1.43GB
+[stargru_fair] epoch  25 loss -0.8574 comp 0.2642 lr 1.35e-03 34s rss 1.43GB
+[stargru_fair] epoch  26 loss -0.8630 comp 0.2633 lr 1.30e-03 34s rss 1.43GB
+[stargru_fair] epoch  27 loss -0.8693 comp 0.2646 lr 1.25e-03 34s rss 1.43GB
+[stargru_fair] epoch  28 loss -0.8771 comp 0.2674 lr 1.19e-03 34s rss 1.43GB
+[stargru_fair] epoch  29 loss -0.8839 comp 0.2625 lr 1.14e-03 34s rss 1.43GB
+[stargru_fair] epoch  30 loss -0.8875 comp 0.2607 lr 1.09e-03 34s rss 1.43GB
+[stargru_fair] epoch  31 loss -0.8947 comp 0.2631 lr 1.03e-03 33s rss 1.43GB
+[stargru_fair] epoch  32 loss -0.9017 comp 0.2594 lr 9.75e-04 34s rss 1.43GB
+[stargru_fair] epoch  33 loss -0.9069 comp 0.2612 lr 9.20e-04 34s rss 1.43GB
+[stargru_fair] epoch  34 loss -0.9139 comp 0.2600 lr 8.66e-04 33s rss 1.43GB
+[stargru_fair] epoch  35 loss -0.9174 comp 0.2594 lr 8.11e-04 34s rss 1.43GB
+[stargru_fair] epoch  36 loss -0.9246 comp 0.2590 lr 7.58e-04 34s rss 1.43GB
+[stargru_fair] epoch  37 loss -0.9289 comp 0.2597 lr 7.05e-04 33s rss 1.43GB
+[stargru_fair] epoch  38 loss -0.9347 comp 0.2596 lr 6.53e-04 33s rss 1.43GB
+[stargru_fair] epoch  39 loss -0.9406 comp 0.2571 lr 6.02e-04 34s rss 1.43GB
+[stargru_fair] epoch  40 loss -0.9452 comp 0.2586 lr 5.52e-04 34s rss 1.43GB
+[stargru_fair] epoch  41 loss -0.9498 comp 0.2566 lr 5.04e-04 33s rss 1.43GB
+[stargru_fair] epoch  42 loss -0.9549 comp 0.2556 lr 4.57e-04 33s rss 1.43GB
+[stargru_fair] epoch  43 loss -0.9580 comp 0.2569 lr 4.12e-04 33s rss 1.43GB
+[stargru_fair] epoch  44 loss -0.9619 comp 0.2568 lr 3.68e-04 34s rss 1.43GB
+[stargru_fair] epoch  45 loss -0.9665 comp 0.2550 lr 3.27e-04 34s rss 1.43GB
+[stargru_fair] epoch  46 loss -0.9702 comp 0.2547 lr 2.88e-04 34s rss 1.43GB
+[stargru_fair] epoch  47 loss -0.9741 comp 0.2552 lr 2.50e-04 34s rss 1.43GB
+[stargru_fair] epoch  48 loss -0.9788 comp 0.2544 lr 2.15e-04 33s rss 1.43GB
+[stargru_fair] epoch  49 loss -0.9805 comp 0.2542 lr 1.83e-04 33s rss 1.43GB
+[stargru_fair] epoch  50 loss -0.9842 comp 0.2539 lr 1.53e-04 34s rss 1.43GB
+[stargru_fair] epoch  51 loss -0.9870 comp 0.2540 lr 1.25e-04 33s rss 1.43GB
+[stargru_fair] epoch  52 loss -0.9902 comp 0.2538 lr 1.00e-04 34s rss 1.43GB
+[stargru_fair] epoch  53 loss -0.9927 comp 0.2534 lr 7.84e-05 33s rss 1.43GB
+[stargru_fair] epoch  54 loss -0.9931 comp 0.2529 lr 5.91e-05 33s rss 1.43GB
+[stargru_fair] epoch  55 loss -0.9945 comp 0.2532 lr 4.27e-05 33s rss 1.43GB
+[stargru_fair] epoch  56 loss -0.9972 comp 0.2533 lr 2.92e-05 33s rss 1.43GB
+[stargru_fair] epoch  57 loss -0.9986 comp 0.2531 lr 1.86e-05 33s rss 1.43GB
+[stargru_fair] epoch  58 loss -0.9990 comp 0.2529 lr 1.11e-05 33s rss 1.43GB
+[stargru_fair] epoch  59 loss -1.0008 comp 0.2530 lr 6.52e-06 34s rss 1.43GB
+[stargru_fair] epoch  60 loss -0.9991 comp 0.2530 lr 5.00e-06 33s rss 1.43GB
+[stargru_fair] DONE best composite=0.2529 wall=38.1min rss=1.43GB vram=15.14GB
+== eval [valid] n=48129 composite=0.2529 ==
+param      MAE      RMSE      bias      std     sigMAD
+RV          5.3871   11.5476   -0.2737   11.5445    4.5131
+Teff[K]    60.9216  115.7808   -2.0903  115.7631   47.0472
+Logg        0.1217    0.2208   -0.0078    0.2206    0.1016
+FeH         0.0488    0.0872    0.0043    0.0871    0.0398
+CH          0.0591    0.1022    0.0035    0.1022    0.0525
+NH          0.1151    0.1916    0.0040    0.1915    0.0873
+OH          0.0706    0.1107    0.0043    0.1106    0.0643
+NaH         0.2215    0.3520    0.0076    0.3519    0.1770
+MgH         0.0493    0.0822    0.0031    0.0821    0.0449
+AlH         0.0659    0.1123    0.0054    0.1122    0.0606
+SiH         0.0512    0.0862    0.0039    0.0861    0.0452
+SH          0.0775    0.1187    0.0018    0.1187    0.0754
+KH          0.0836    0.1416    0.0035    0.1415    0.0800
+CaH         0.0543    0.0901    0.0020    0.0901    0.0489
+TiH         0.1034    0.1649    0.0009    0.1649    0.0851
+VH          0.1609    0.2463    0.0023    0.2463    0.1533
+CrH         0.1284    0.2237    0.0079    0.2236    0.1030
+MnH         0.0689    0.1192    0.0059    0.1190    0.0587
+NiH         0.0552    0.0947    0.0038    0.0947    0.0485
+[X/Fe] MAE mean=0.0741  sigma_MAD mean=0.0643
+[snrg] <12: comp=0.495 n=3737 | 12-30: comp=0.321 n=7632 | 30-60: comp=0.233 n=10517 | 60-120: comp=0.205 n=13720 | >=120: comp=0.208 n=12523
+[feh] <-1.0: comp=0.705 n=887 | -1.0..-0.5: comp=0.341 n=5337 | -0.5..0.0: comp=0.241 n=28833 | >0.0: comp=0.212 n=13072
+[logg] giant_lt3.8: comp=0.221 n=28455 | dwarf_ge3.8: comp=0.299 n=19674
+[repeat] n_obj=11191 composite=0.1103 sig_rep(FeH)=0.0347
+[calib] mean_std_z=1.290 cov68=0.665 cov95=0.901

@@ -1,0 +1,93 @@
+[iter26_mpoor3_s1] calib holdout 8270 rows / 4511 objects
+[iter26_mpoor3_s1] init-from results/pretrain/pretr_star_tx30/trunk.pt: loaded 120 keys (0 head keys re-init)
+[iter26_mpoor3_s1] metal-poor upweight: w=3.0 for FeH<-1.0 (2452 rows)
+[iter26_mpoor3_s1] repeat pairs: 73524
+[iter26_mpoor3_s1] model=timexer params=2.51M n_fit=159252 batch=512 steps/epoch=312 lr0=2.00e-03 wd=0.05 rss0=0.56GB
+[iter26_mpoor3_s1] epoch   1 loss 17.7412 comp 0.3110 lr 6.67e-04 65s rss 1.38GB
+[iter26_mpoor3_s1] epoch   2 loss 7.0375 comp 0.2927 lr 1.33e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch   3 loss 5.7943 comp 0.3395 lr 2.00e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch   4 loss 4.8463 comp 0.2913 lr 2.00e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch   5 loss 3.5621 comp 0.2761 lr 1.99e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch   6 loss 2.6121 comp 0.2637 lr 1.99e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch   7 loss 2.0782 comp 0.2664 lr 1.98e-03 65s rss 1.50GB
+[iter26_mpoor3_s1] epoch   8 loss 1.5695 comp 0.2476 lr 1.96e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch   9 loss 1.1379 comp 0.2708 lr 1.95e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  10 loss 0.7686 comp 0.2551 lr 1.93e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  11 loss 0.4909 comp 0.3400 lr 1.90e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  12 loss 0.5240 comp 0.2443 lr 1.88e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  13 loss -0.0078 comp 0.2595 lr 1.85e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  14 loss -0.1687 comp 0.2425 lr 1.82e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  15 loss -0.4034 comp 0.2355 lr 1.79e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  16 loss -0.5521 comp 0.2540 lr 1.75e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  17 loss -0.7537 comp 0.2321 lr 1.72e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  18 loss -0.9633 comp 0.2405 lr 1.68e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  19 loss -1.2155 comp 0.2493 lr 1.64e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  20 loss -1.3118 comp 0.2357 lr 1.59e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  21 loss -1.4830 comp 0.2432 lr 1.55e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  22 loss -1.6270 comp 0.2401 lr 1.50e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  23 loss -1.8405 comp 0.2294 lr 1.45e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  24 loss -1.9821 comp 0.2274 lr 1.40e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  25 loss -2.1347 comp 0.2290 lr 1.35e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  26 loss -2.2895 comp 0.2297 lr 1.30e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  27 loss -2.4236 comp 0.2399 lr 1.25e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  28 loss -2.5128 comp 0.2320 lr 1.19e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  29 loss -2.7073 comp 0.2244 lr 1.14e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  30 loss -2.9178 comp 0.2279 lr 1.09e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  31 loss -2.9900 comp 0.2243 lr 1.03e-03 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  32 loss -3.1783 comp 0.2242 lr 9.75e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  33 loss -3.3521 comp 0.2231 lr 9.20e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  34 loss -3.4582 comp 0.2244 lr 8.66e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  35 loss -3.6560 comp 0.2279 lr 8.11e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  36 loss -3.8008 comp 0.2204 lr 7.58e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  37 loss -3.9638 comp 0.2192 lr 7.05e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  38 loss -4.0990 comp 0.2219 lr 6.53e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  39 loss -4.2223 comp 0.2227 lr 6.02e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  40 loss -4.3571 comp 0.2206 lr 5.52e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  41 loss -4.5402 comp 0.2189 lr 5.04e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  42 loss -4.6357 comp 0.2179 lr 4.57e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  43 loss -4.7822 comp 0.2183 lr 4.12e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  44 loss -4.9375 comp 0.2172 lr 3.69e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  45 loss -5.0398 comp 0.2190 lr 3.27e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  46 loss -5.1816 comp 0.2166 lr 2.88e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  47 loss -5.3065 comp 0.2158 lr 2.50e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  48 loss -5.4114 comp 0.2156 lr 2.15e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  49 loss -5.5301 comp 0.2154 lr 1.83e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  50 loss -5.6308 comp 0.2158 lr 1.53e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  51 loss -5.7096 comp 0.2160 lr 1.25e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  52 loss -5.7907 comp 0.2144 lr 1.00e-04 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  53 loss -5.8656 comp 0.2144 lr 7.84e-05 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  54 loss -5.9280 comp 0.2145 lr 5.91e-05 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  55 loss -5.9671 comp 0.2142 lr 4.27e-05 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  56 loss -6.0461 comp 0.2141 lr 2.92e-05 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  57 loss -6.0716 comp 0.2141 lr 1.86e-05 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  58 loss -6.1189 comp 0.2140 lr 1.11e-05 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  59 loss -6.1177 comp 0.2140 lr 6.52e-06 66s rss 1.50GB
+[iter26_mpoor3_s1] epoch  60 loss -6.1289 comp 0.2140 lr 5.00e-06 66s rss 1.50GB
+[iter26_mpoor3_s1] DONE best composite=0.2140 wall=69.6min rss=1.50GB vram=9.30GB
+== eval [valid] n=48129 composite=0.2140 ==
+param      MAE      RMSE      bias      std     sigMAD
+RV          3.4980    8.3173    0.0541    8.3172    2.7189
+Teff[K]    43.7966   89.6232    1.3000   89.6147   35.2258
+Logg        0.0750    0.1563    0.0049    0.1562    0.0593
+FeH         0.0352    0.0646    0.0018    0.0645    0.0309
+CH          0.0466    0.0811    0.0030    0.0810    0.0438
+NH          0.0988    0.1758   -0.0019    0.1757    0.0696
+OH          0.0618    0.0980    0.0044    0.0979    0.0563
+NaH         0.2087    0.3469    0.0404    0.3446    0.1583
+MgH         0.0376    0.0638    0.0013    0.0638    0.0359
+AlH         0.0523    0.0894    0.0021    0.0894    0.0499
+SiH         0.0392    0.0669    0.0022    0.0668    0.0367
+SH          0.0710    0.1099    0.0011    0.1099    0.0692
+KH          0.0754    0.1325    0.0079    0.1322    0.0718
+CaH         0.0437    0.0740    0.0012    0.0740    0.0405
+TiH         0.0914    0.1511    0.0009    0.1511    0.0720
+VH          0.1524    0.2376    0.0148    0.2371    0.1432
+CrH         0.1191    0.2170    0.0214    0.2160    0.0925
+MnH         0.0530    0.0942    0.0031    0.0942    0.0474
+NiH         0.0428    0.0740    0.0017    0.0740    0.0398
+[X/Fe] MAE mean=0.0687  sigma_MAD mean=0.0579
+[snrg] <12: comp=0.378 n=3737 | 12-30: comp=0.237 n=7632 | 30-60: comp=0.202 n=10517 | 60-120: comp=0.187 n=13720 | >=120: comp=0.191 n=12523
+[feh] <-1.0: comp=0.542 n=887 | -1.0..-0.5: comp=0.280 n=5337 | -0.5..0.0: comp=0.209 n=28833 | >0.0: comp=0.177 n=13072
+[logg] giant_lt3.8: comp=0.182 n=28455 | dwarf_ge3.8: comp=0.261 n=19674
+[repeat] n_obj=11191 composite=0.0760 sig_rep(FeH)=0.0232
+[calib] mean_std_z=1.004 cov68=0.775 cov95=0.952

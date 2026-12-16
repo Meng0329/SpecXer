@@ -1,0 +1,22 @@
+[pretr_star_ms] rss0=0.56GB spectra=167522 same-star pairs=45529 (27.2% of train)
+[pretr_star_ms] epoch  1 rec 1.3211 cons 0.0103 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch  2 rec 1.2995 cons 0.0019 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch  3 rec 1.2927 cons 0.0011 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch  4 rec 1.2581 cons 0.0011 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch  5 rec 1.1970 cons 0.0010 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch  6 rec 1.1254 cons 0.0015 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch  7 rec 1.0625 cons 0.0017 47s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch  8 rec 1.0183 cons 0.0011 46s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch  9 rec 0.9971 cons 0.0010 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 10 rec 0.9843 cons 0.0009 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 11 rec 0.9615 cons 0.0008 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 12 rec 0.9506 cons 0.0008 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 13 rec 0.9359 cons 0.0007 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 14 rec 0.9254 cons 0.0007 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 15 rec 0.9296 cons 0.0007 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 16 rec 0.9239 cons 0.0007 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 17 rec 0.9153 cons 0.0007 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 18 rec 0.9153 cons 0.0007 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 19 rec 0.9172 cons 0.0007 43s rss 1.43GB vram 9.28GB
+[pretr_star_ms] epoch 20 rec 0.9111 cons 0.0007 44s rss 1.43GB vram 9.28GB
+[pretr_star_ms] DONE

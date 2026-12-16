@@ -1,0 +1,47 @@
+[gbdt] RV       valid_mae_std 0.0929 18s rss 1.19GB
+[gbdt] Teff[K]  valid_mae_std 0.1238 34s rss 1.21GB
+[gbdt] Logg     valid_mae_std 0.1319 53s rss 1.23GB
+[gbdt] FeH      valid_mae_std 0.1863 77s rss 1.23GB
+[gbdt] CH       valid_mae_std 0.2172 100s rss 1.23GB
+[gbdt] NH       valid_mae_std 0.3293 114s rss 1.24GB
+[gbdt] OH       valid_mae_std 0.3286 129s rss 1.20GB
+[gbdt] NaH      valid_mae_std 0.4775 137s rss 1.24GB
+[gbdt] MgH      valid_mae_std 0.2322 161s rss 1.27GB
+[gbdt] AlH      valid_mae_std 0.2457 184s rss 1.27GB
+[gbdt] SiH      valid_mae_std 0.2227 207s rss 1.27GB
+[gbdt] SH       valid_mae_std 0.3678 220s rss 1.24GB
+[gbdt] KH       valid_mae_std 0.3421 230s rss 1.20GB
+[gbdt] CaH      valid_mae_std 0.2400 249s rss 1.24GB
+[gbdt] TiH      valid_mae_std 0.3516 266s rss 1.27GB
+[gbdt] VH       valid_mae_std 0.4620 275s rss 1.24GB
+[gbdt] CrH      valid_mae_std 0.3706 282s rss 1.21GB
+[gbdt] MnH      valid_mae_std 0.2067 302s rss 1.25GB
+[gbdt] NiH      valid_mae_std 0.2058 325s rss 1.25GB
+== eval [valid] n=48129 composite=0.2703 ==
+param      MAE      RMSE      bias      std     sigMAD
+RV          4.1299    9.4710    0.0424    9.4710    3.4569
+Teff[K]    66.4612  117.9150   -0.6952  117.9142   58.4758
+Logg        0.1294    0.2258   -0.0002    0.2258    0.1117
+FeH         0.0533    0.0902    0.0012    0.0902    0.0490
+CH          0.0653    0.1094    0.0017    0.1094    0.0623
+NH          0.1207    0.1953    0.0010    0.1953    0.1016
+OH          0.0769    0.1167    0.0019    0.1167    0.0751
+NaH         0.2296    0.3553   -0.0001    0.3553    0.1937
+MgH         0.0549    0.0877    0.0010    0.0877    0.0540
+AlH         0.0732    0.1199    0.0019    0.1199    0.0706
+SiH         0.0560    0.0901    0.0012    0.0901    0.0544
+SH          0.0824    0.1239    0.0006    0.1239    0.0829
+KH          0.0913    0.1489    0.0011    0.1489    0.0908
+CaH         0.0594    0.0950    0.0000    0.0950    0.0571
+TiH         0.1115    0.1736    0.0026    0.1736    0.0980
+VH          0.1693    0.2523   -0.0013    0.2523    0.1680
+CrH         0.1383    0.2313    0.0036    0.2312    0.1198
+MnH         0.0748    0.1246    0.0020    0.1245    0.0701
+NiH         0.0599    0.0994    0.0007    0.0994    0.0569
+[X/Fe] MAE mean=0.0846  sigma_MAD mean=0.0803
+[snrg] <12: comp=0.467 n=3737 | 12-30: comp=0.309 n=7632 | 30-60: comp=0.254 n=10517 | 60-120: comp=0.235 n=13720 | >=120: comp=0.240 n=12523
+[feh] <-1.0: comp=0.795 n=887 | -1.0..-0.5: comp=0.376 n=5337 | -0.5..0.0: comp=0.252 n=28833 | >0.0: comp=0.231 n=13072
+[logg] giant_lt3.8: comp=0.246 n=28455 | dwarf_ge3.8: comp=0.306 n=19674
+[repeat] n_obj=11191 composite=0.1212 sig_rep(FeH)=0.0360
+[calib] mean_std_z=1.535 cov68=0.703 cov95=0.890
+[gbdt] DONE composite=0.2703 wall=326s
