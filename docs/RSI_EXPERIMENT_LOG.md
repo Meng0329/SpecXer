@@ -400,3 +400,13 @@ single-model contribution. The snrg covariate, consistency loss and dual-grid ar
 within noise individually — their value materializes through ensemble diversity and
 stratified-slice behaviour, which is exactly where the σ_repeat (21.4%) and
 19/19 wins come from.
+
+### iter-23 — metal-poor ×3 row weight (KEEP, 0.2141 NEW BEST SINGLE)
+
+Unlike the two failed reweighting levers (iter20 param weights, iter22 low-S/N),
+upweighting the rare metal-poor regime (2,452 rows, 1.5% of train, FeH<-1) gives a
+real win: composite 0.2141 (best single model), FeH<-1 slice 0.5377 (vs 0.5557,
+−3.2%), RV 3.451, Teff 43.89. Rare-regime undertraining was the correct diagnosis —
+metal-poor stars are scarce enough that uniform training under-serves them, while
+the weak-line/low-S/N regimes are noise-bound. 10-run ensemble: 0.2082, FeH<-1
+14.8% vs SpecTE (from 14.3%), σ_repeat 0.0671 (21.7%).
