@@ -18,9 +18,9 @@ and in stratified regimes (S/N, [Fe/H], giants/dwarfs, repeat observations)?
 | model | composite | Teff | logg | RV | FeH |
 |---|---|---|---|---|---|
 | SpecTE (repro) | 0.2213 | 46.16 | 0.0789 | 4.542 | 0.0374 |
-| SpecTE + same-star pretrain (fair) | pending (60ep run queued) | | | | |
-| StarGRUNet (BiGRU+attn, stad831) | pending (60ep run queued) | | | | |
-| SRSNet (fair 60ep) | pending | | | | |
+| SpecTE + same-star pretrain (fair) | 0.2225 | 46.64 | 0.0792 | 3.878 | 0.0375 |
+| StarGRUNet (BiGRU+attn, stad831) | 0.2529 | 60.92 | 0.1217 | 5.387 | 0.0488 |
+| SRSNet (fair 60ep) | 0.2228 | 47.43 | 0.0825 | 3.732 | 0.0380 |
 | StarNet-style CNN | 0.2663 | 64.72 | 0.1207 | 5.287 | 0.0550 |
 | SHBoost-style GBDT (HistGBR, sklearn) | 0.2704 | 66.46 | 0.1294 | 4.130 | 0.0533 |
 | The Cannon (quadratic generative + GN) | 0.7627 | ~ (see baselines dir) | | | |
@@ -28,9 +28,34 @@ and in stratified regimes (S/N, [Fe/H], giants/dwarfs, repeat observations)?
 Note: xgboost is not installed (red line forbids pip), so the SHBoost baseline uses
 sklearn's HistGradientBoostingRegressor on the dataset's 256-component PCA features.
 
-## 4. Backbone transfers (to be filled)
+## 4. Backbone transfers (valid, all frozen evaluator)
 
-## 5. Adaptations and ablations (to be filled)
+Backbone chain (Stage 1): StarNet CNN 0.2663 → SST 0.2336 → SRSNet 0.2282 (naive) /
+0.2228 (fair; best baseline RV 3.73) → TimeMixer 0.2311 (killed) → TimeXer 0.2231 →
+TimeXer patch30 + noise-aug 0.2211 (beat SpecTE reproduction 0.2213). 2026 transfers
+(Kairos 0.2308, MixLinear 0.2311 killed, PAMod underfit) were negative — noted as
+negative results. Dual-grid TimeXerMS 0.2154, rvalign front-end 0.2151 (tie with
+plain trunk; RV fixed but no net gain).
+
+## 5. Adaptations and ablations (valid)
+
+Factor accumulation chain to the locked recipe:
+SpecTE 0.2213 → TimeXer 0.2211 → patch30 0.2174 → +same-star pretrain+consistency
+0.2150 → +metal-poor ×3 0.2141 (locked, iter23).
+
+Leave-one-out ablations at the locked base (control 0.2147):
+| factor removed | composite | Δ |
+|---|---|---|
+| Student-t NLL → PDPL | 0.2168 | +0.0021 (real) |
+| snrg covariate | 0.2146 | −0.0001 (neutral single-model) |
+| repeat-consistency λ | 0.2143 | −0.0004 (neutral single-model) |
+| xfe-head | 0.2146 | −0.0001 (neutral; kept for physics) |
+| dual-grid | 0.2150 vs 0.2154 | −0.0004 (neutral, cited) |
+
+Negative results worth reporting: weak-line loss weighting (0.2189), low-S/N row
+weighting (0.2149, S/N<12 slice unchanged), repeat-λ 0.15 (identical), post-hoc
+affine de-shrink (worse everywhere — weak-line error is a label-noise floor, flat
+across S/N bins), d256 capacity push 0.2198, rvalign v1/v2, TTA no gain.
 
 ## 6. Locked test results (to be filled)
 
