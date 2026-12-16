@@ -10,6 +10,9 @@ Track-B adaptation flags (use ONE per atomic iteration):
   --artifact-gate   learnable gate + soft clip on red-end pixels 3417–3446
   --student-t       heteroscedastic Student-t NLL (learnable ν per param)
   --repeat-lambda   same-object consistency loss on repeat observations
+  --delta-weight    direct supervision of the [X/Fe] difference (element - FeH),
+                    which is exactly the evaluator's xfe metric; distinct from
+                    the absolute element loss under the xfe-head parameterization
   --calib-frac      hold out a fraction of train (by object) to fit σ scaling
 
 Usage:
@@ -72,6 +75,7 @@ def parse_args(argv=None):
     p.add_argument("--artifact-gate", action="store_true")
     p.add_argument("--student-t", action="store_true")
     p.add_argument("--repeat-lambda", type=float, default=0.0)
+    p.add_argument("--delta-weight", type=float, default=0.0)
     p.add_argument("--repeat-pairs", type=int, default=128)
     p.add_argument("--calib-frac", type=float, default=0.0)
     p.add_argument("--noise-aug", type=float, default=0.0,
@@ -386,6 +390,11 @@ def main(argv=None):
                 loss = huber_loss(y, mu, var, nll_weight=args.nll_weight)
             else:
                 loss = pdpl_loss(y, mu, var, param_weights, sw=snrw[shard] if snrw is not None else None)
+            if args.delta_weight > 0:
+                # evaluator's xfe metric is (pred_i - pred_FeH) vs (true_i - true_FeH)
+                dmu = mu[:, 4:] - mu[:, 3:4]
+                dy = y[:, 4:] - y[:, 3:4]
+                loss = loss + args.delta_weight * torch.abs(dmu - dy).mean()
             if pair_bank is not None:
                 r = torch.randint(len(pair_bank[0]), (args.repeat_pairs,),
                                   device=device)

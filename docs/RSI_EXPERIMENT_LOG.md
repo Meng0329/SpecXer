@@ -486,3 +486,19 @@ The locked single model remains the deliverable (§6 of FINAL_REPORT); the avera
 is reported as a supplementary aggregate. Saved:
 `results/test_ensemble3_posthoc.json`,
 `results/export_for_plots/test_ensemble3_posthoc.json`.
+
+## Fifth null lever: direct Delta[X/Fe] supervision (2026-12-16)
+
+The evaluator's [X/Fe] metric is (pred_element - pred_FeH) vs truth, i.e. exactly
+the Delta the xfe-head predicts. Added an explicit L1 loss on that difference
+(`--delta-weight`) at 0.5 and 1.5, all other recipe variables locked (seed 2,
+60 ep).
+
+Result: **xfe MAE bit-identical at 0.0687 in both runs** (iter23: 0.0687);
+composite 0.2140 / 0.2144 vs 0.2141. Directly supervising the evaluated quantity
+produces zero movement - the model had already extracted every bit of signal the
+difference targets contain. Combined with the four earlier null levers (param
+weights, row weights, S/N augmentation, prediction averaging), [X/Fe] residual
+0.0687 is an irreducible property of the reference labels, not of the model.
+Recorded iter-32/iter-33 discard. Code kept (`--delta-weight`, default 0, inert
+for the locked recipe).

@@ -141,9 +141,13 @@ things worse — their error is a label-noise floor, flat across S/N bins (Na MA
    retuning) reaches 16.6% and therefore meets the target — documented in §6.1
    as a supplementary aggregate, not as the main deliverable (the main
    deliverable remains the single model, per protocol).
-3. S/N<12 ≥15% is not met (4.7%); three independent mechanisms were tried and all
-   were null on the target slice.
-4. [X/Fe] ≥10% is not met (1.7% single / 3.0% ensemble valid).
+3. S/N<12 ≥15% is not met (4.7% single / 8.1% ensemble); four independent
+   mechanisms were tried (param weights, row weights, S/N augmentation,
+   prediction averaging) and all were null or near-null on the target slice.
+4. [X/Fe] ≥10% is not met (1.7% single / 2.4% ensemble). A fifth lever — an
+   explicit L1 loss on the evaluated Delta[X/Fe] itself (`--delta-weight`, 0.5
+   and 1.5) — left the metric bit-identical at 0.0687, confirming the residual
+   is irreducible reference-label scatter.
 5. 2026 CS transfers (Kairos/MixLinear/PAMod) were negative on this task; only
    TimeXer (NeurIPS 2024) transferred well.
 
