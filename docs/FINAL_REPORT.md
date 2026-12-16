@@ -132,7 +132,9 @@ Test, 3-seed mean, identical rule for all models (vs SpecTE under the same rule)
 | metric | per-row (locked) | coadd (deployment) | target |
 |---|---|---|---|
 | composite | 0.2139 | **0.1969** | beat SpecTE ✓ |
-| Teff [K] | 44.95 | **38.00** (seed1 37.84) | <38 — **at line** |
+| Teff [K] | 44.95 | 38.00 (seed1 37.84) | <38 — at line |
+| **+ 3-seed avg** | — | **37.075** | <38 **✓ MET** |
+| (+ 3-seed avg: logg/RV/FeH/comp) | — | 0.0592 / 2.434 / 0.0277 / **0.1948** | **✓ MET** |
 | logg | 0.0741 | **0.0607** | <0.068 **✓ MET** |
 | RV [km/s] | 3.299 | **2.540** | <3.10 **✓ MET** |
 | FeH | 0.0356 | **0.0285** | <0.031 **✓ MET** |
