@@ -433,3 +433,11 @@ Factor accumulation chain (all in results.tsv, valid composite):
 
 (Single-factor leave-one-out at fixed base in the Stage-2 table above: only
 Student-t NLL shows a clear single-model delta, +0.0021 when removed.)
+
+### iter-24 — broadband S/N augmentation (discard, 0.2143)
+
+Loguniform S/N 6-60 noise injected per sample after warmup: composite 0.2143
+(near-tie with locked 0.2141) but the S/N<12 slice is IDENTICAL (0.3758 vs 0.3760).
+Third independent lever (after iter20 weights, iter22 row weights) confirming the
+low-S/N regime is bounded by label noise, not by training signal. Locked recipe
+unchanged (iter23, feh_weight 3.0).
