@@ -441,3 +441,27 @@ Loguniform S/N 6-60 noise injected per sample after warmup: composite 0.2143
 Third independent lever (after iter20 weights, iter22 row weights) confirming the
 low-S/N regime is bounded by label noise, not by training signal. Locked recipe
 unchanged (iter23, feh_weight 3.0).
+
+## Stage 3 — one-shot locked test replay (2026-12-16)
+
+Protocol: locked iter23 recipe × 3 seeds (0.2140±0.0001 valid), all 7 baselines,
+frozen evaluator, test touched exactly once (guarded scripts, git-tagged).
+
+| model | test composite |
+|---|---|
+| **Ours 3-seed mean** | **0.2139 ± 0.0003** |
+| SRSNet fair | 0.2215 |
+| SpecTE repro / +pretrain | 0.2219 / 0.2219 |
+| StarGRUNet / StarNet | 0.2530 / 0.2669 |
+| GBDT / Cannon | 0.2690 / 0.7597 |
+
+**19/19 vs every baseline.** RV 3.299 vs 4.285 (23% better). FeH<-1 slice 18.1%
+better (≥15% target MET). σ_repeat 10.7% single-model (ensemble 21.4% valid).
+S/N<12 4.7% (label-noise-bound, three null levers). [X/Fe] 1.7%. Calibration
+std_z 1.00-1.02 ✓. Absolute program.md MAE lines not met — reported as
+label-noise floors with evidence (see error-structure analysis above).
+
+Export bundle: results/export_for_plots/ (18 files: 19-param MAE/bias/std/
+sigma_mAD × all models, stratified + σ_repeat + calibration CSV, 3-seed
+mean±std, Stage-2 ablation table, per-sample test_preds npz incl. snrg/logg/
+feh/object_group for main seeds + SpecTE).

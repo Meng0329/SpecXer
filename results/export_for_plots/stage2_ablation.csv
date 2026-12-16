@@ -1,0 +1,7 @@
+factor_removed,tag,composite
+none(control),ablate_full,0.2147
+student_t,ablate_no_studentt,0.2168
+snrg_covariate,ablate_no_snrg,0.2146
+repeat_consistency,ablate_no_consistency,0.2143
+xfe_head,ablate_no_xfehead,0.2146
+dual_grid(cited:iter14 vs iter16),iter16_tx30_pretr_cons,0.215
