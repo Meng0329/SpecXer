@@ -34,3 +34,46 @@
 [iter07_kairos] epoch  33 loss -1.3698 comp 0.2330 lr 5.83e-04 18s rss 1.54GB
 [iter07_kairos] epoch  34 loss -1.3855 comp 0.2328 lr 5.23e-04 18s rss 1.54GB
 [iter07_kairos] epoch  35 loss -1.3990 comp 0.2334 lr 4.66e-04 18s rss 1.54GB
+[iter07_kairos] epoch  36 loss -1.4136 comp 0.2320 lr 4.11e-04 18s rss 1.54GB
+[iter07_kairos] epoch  37 loss -1.4275 comp 0.2323 lr 3.59e-04 18s rss 1.54GB
+[iter07_kairos] epoch  38 loss -1.4405 comp 0.2332 lr 3.09e-04 18s rss 1.54GB
+[iter07_kairos] epoch  39 loss -1.4533 comp 0.2322 lr 2.63e-04 18s rss 1.54GB
+[iter07_kairos] epoch  40 loss -1.4652 comp 0.2325 lr 2.20e-04 18s rss 1.54GB
+[iter07_kairos] epoch  41 loss -1.4755 comp 0.2332 lr 1.80e-04 18s rss 1.54GB
+[iter07_kairos] epoch  42 loss -1.4849 comp 0.2329 lr 1.44e-04 18s rss 1.54GB
+[iter07_kairos] epoch  43 loss -1.4941 comp 0.2331 lr 1.12e-04 19s rss 1.54GB
+[iter07_kairos] epoch  44 loss -1.5019 comp 0.2332 lr 8.42e-05 18s rss 1.54GB
+[iter07_kairos] epoch  45 loss -1.5087 comp 0.2336 lr 6.03e-05 18s rss 1.54GB
+[iter07_kairos] epoch  46 loss -1.5140 comp 0.2335 lr 4.05e-05 18s rss 1.54GB
+[iter07_kairos] epoch  47 loss -1.5182 comp 0.2337 lr 2.50e-05 18s rss 1.54GB
+[iter07_kairos] epoch  48 loss -1.5217 comp 0.2337 lr 1.39e-05 18s rss 1.54GB
+[iter07_kairos] epoch  49 loss -1.5241 comp 0.2338 lr 7.24e-06 18s rss 1.54GB
+[iter07_kairos] epoch  50 loss -1.5253 comp 0.2338 lr 5.00e-06 18s rss 1.54GB
+[iter07_kairos] DONE best composite=0.2308 wall=15.2min rss=1.54GB vram=4.34GB
+== eval [valid] n=48129 composite=0.2308 ==
+param      MAE      RMSE      bias      std     sigMAD
+RV          4.3139    8.9040    0.6530    8.8801    3.5989
+Teff[K]    52.8094  102.1962    9.4383  101.7605   41.7867
+Logg        0.0919    0.1815    0.0276    0.1794    0.0710
+FeH         0.0411    0.0733    0.0045    0.0732    0.0368
+CH          0.0524    0.0902    0.0056    0.0900    0.0493
+NH          0.1060    0.1817   -0.0003    0.1817    0.0790
+OH          0.0655    0.1028    0.0023    0.1027    0.0605
+NaH         0.2156    0.3458    0.0080    0.3457    0.1711
+MgH         0.0429    0.0713    0.0021    0.0713    0.0410
+AlH         0.0580    0.0988    0.0038    0.0988    0.0554
+SiH         0.0443    0.0742    0.0037    0.0741    0.0417
+SH          0.0737    0.1136    0.0031    0.1136    0.0725
+KH          0.0790    0.1358    0.0017    0.1358    0.0756
+CaH         0.0481    0.0802   -0.0001    0.0802    0.0449
+TiH         0.0964    0.1568    0.0013    0.1568    0.0780
+VH          0.1561    0.2412    0.0130    0.2409    0.1481
+CrH         0.1236    0.2190    0.0081    0.2189    0.0983
+MnH         0.0592    0.1033    0.0038    0.1032    0.0536
+NiH         0.0478    0.0822    0.0032    0.0821    0.0447
+[X/Fe] MAE mean=0.0714  sigma_MAD mean=0.0615
+[snrg] <12: comp=0.417 n=3737 | 12-30: comp=0.265 n=7632 | 30-60: comp=0.217 n=10517 | 60-120: comp=0.199 n=13720 | >=120: comp=0.201 n=12523
+[feh] <-1.0: comp=0.616 n=887 | -1.0..-0.5: comp=0.306 n=5337 | -0.5..0.0: comp=0.224 n=28833 | >0.0: comp=0.189 n=13072
+[logg] giant_lt3.8: comp=0.199 n=28455 | dwarf_ge3.8: comp=0.276 n=19674
+[repeat] n_obj=11191 composite=0.0928 sig_rep(FeH)=0.0276
+[calib] mean_std_z=1.404 cov68=0.621 cov95=0.877
