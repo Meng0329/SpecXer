@@ -54,5 +54,9 @@
  "snrg_extreme_audit.csv": {
   "sha256": "f97f65502d5a9d8022e7581eda4e9ae6596f53f7194a58d9f7b3556f6d37f937",
   "bytes": 29857
+ },
+ "SUPPLEMENT_SUMMARY.md": {
+  "sha256": "c4dcc4cad29d43f974f719c130c5af2e60eebddc82d362441b7e1f8c37b138ec",
+  "bytes": 6660
  }
 }

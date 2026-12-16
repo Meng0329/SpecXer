@@ -1,8 +1,11 @@
 # Supplement export — reviewer-response bundle (2026-12-16)
 
 All files in this directory; SHA-256 manifest in `SHA256SUMS.json`.
-Single-process runs; peak VmRSS observed 1.5 GB (gate/attention), 1.1–1.5 GB
-(spectrum co-add), <0.3 GB (calibration, provenance) — all under the 8 GB ceiling.
+Single-process runs; peak VmRSS measured: 1.28 GB (gate/attention export,
+/usr/bin/time -v), 1.10–1.13 GB (spectrum co-add, printed per run), <0.3 GB
+(calibration, provenance) — all under the 8 GB ceiling. The gate/attention
+export was re-run once for this measurement and reproduced all outputs
+bit-identically (SHA-256 unchanged).
 Frozen files (`src/eval_harness.py`, `src/data_mmap.py`) untouched; no figures
 produced (data exports only). Test split was only re-forwarded with frozen
 weights (no tuning, no new evaluation protocol).
