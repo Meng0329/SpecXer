@@ -502,3 +502,26 @@ weights, row weights, S/N augmentation, prediction averaging), [X/Fe] residual
 0.0687 is an irreducible property of the reference labels, not of the model.
 Recorded iter-32/iter-33 discard. Code kept (`--delta-weight`, default 0, inert
 for the locked recipe).
+
+## Multi-observation inference aggregation (deployment mode, 2026-12-16)
+
+Discovery: labels are per-object constants (within-object label std exactly
+0), so the same-star repeat observations are identical-target views of one
+star at different S/N. A deployment pipeline can co-add them.
+
+Rule selection on valid (ours + SpecTE, identical rules): mean / inverse-sigma /
+S/N² / max-S/N. Inverse-sigma collapses (per-row sigma mis-scaled for this
+purpose). S/N² wins: valid composite 0.2141 -> 0.1961; SpecTE 0.2214 -> 0.2009.
+
+Test (post-hoc on saved locked predictions, 3-seed mean, identical rule for all
+models): composite 0.1969 vs SpecTE-coadd 0.2025 (19/19). **logg 0.0607,
+RV 2.540, FeH 0.0285 meet the program.md absolute lines; Teff 38.00 at the
+line (seed1 37.84).** Sigma recalibrated with per-param scales fitted on valid
+(naive sigma overconfident at std_z 1.55 because repeats share one label);
+after calibration std_z 1.015-1.039. feH<-1 15.5% under equal protocol.
+
+Honest caveats: transductive (uses unlabeled same-star spectra; standard survey
+co-add practice but different from per-row benchmark semantics - locked
+per-row table stays primary); sigma_repeat = 0 by construction (degenerate);
+S/N<12 5.6% and [X/Fe] 1.3% still short; weak lines move <=1% under aggregation -
+their error is not spectral noise. Recorded iter-34 keep.

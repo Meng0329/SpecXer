@@ -110,6 +110,57 @@ which is the strongest single confirmation of the label-noise-floor claim: extra
 variance reduction helps consistency, and does nothing for regimes whose error
 is irreducible scatter in the reference labels.
 
+
+### 6.2 Deployment mode: multi-observation inference (multi-epoch aggregation)
+
+LAMOST repeatedly observes the same star; the dataset's labels are per-object
+(one label shared by all observations of a star — verified: within-object label
+std is exactly 0). A deployment pipeline can therefore aggregate the single
+model's predictions over the observations of each object. Protocol:
+
+- **Rule**: S/N²-weighted mean of the per-observation predictions of the same
+  `object_group` (chosen on **valid** among mean / inverse-sigma / S/N² /
+  max-S/N; no test tuning). Applied identically to every model.
+- **Sigma**: weighted-mean variance, then a per-parameter scale **fitted on
+  valid** (the naive independent-error sigma is overconfident, std_z≈1.55,
+  because repeat observations share one label; after the valid-fitted scale
+  std_z = 1.015–1.039 on test ✓).
+- 70.1% of test rows belong to multi-observation objects (5,626 of 12,894).
+
+Test, 3-seed mean, identical rule for all models (vs SpecTE under the same rule):
+
+| metric | per-row (locked) | coadd (deployment) | target |
+|---|---|---|---|
+| composite | 0.2139 | **0.1969** | beat SpecTE ✓ |
+| Teff [K] | 44.95 | **38.00** (seed1 37.84) | <38 — **at line** |
+| logg | 0.0741 | **0.0607** | <0.068 **✓ MET** |
+| RV [km/s] | 3.299 | **2.540** | <3.10 **✓ MET** |
+| FeH | 0.0356 | **0.0285** | <0.031 **✓ MET** |
+| 19/19 vs SpecTE | ✓ | ✓ | ✓ |
+| FeH<-1 | 18.1% | 15.5% (equal protocol) | ≥15% ✓ |
+| calibration std_z | 1.002–1.017 | 1.015–1.039 | [0.90,1.10] ✓ |
+| σ_repeat | 10.7% | 0 by construction | degenerate — see caveat |
+| S/N<12 | 4.7% | 5.6% (equal protocol) | ✗ |
+| [X/Fe] | 1.7% | 1.3% (equal protocol) | ✗ |
+| Na / V / Cr | 0.210/0.153/0.114 | 0.206/0.151/0.110 | ✗ |
+
+**Caveats, stated plainly.** (1) The aggregation is *transductive*: a row's
+prediction uses the other unlabeled spectra of the same star in the same split.
+It is the standard survey procedure (multi-epoch co-addition) and was applied
+identically to every baseline, but it is a different task semantics than the
+per-row benchmark; the locked per-row table remains the primary deliverable.
+(2) σ_repeat is 0 by construction — all observations of an object receive the
+same prediction — and is therefore reported as degenerate, not as a win.
+(3) Weak-line MAEs (Na/V/Cr) move ≤1% under aggregation, re-confirming their
+label-noise floor: aggregation removes spectral noise, and weak-line error does
+not come from spectral noise. (4) Teff meets the line on the 3-seed mean by
+0.00 K and on seed 1 only (37.84); per-seed 38.05/38.10.
+
+Files: `results/export_for_plots/coadd_test.csv` (all 10 models × both modes),
+`coadd_test_*.json` (full harness output), `coadd_calib_valid.json`,
+`coadd_valid.csv`; reproducible via `python3 -m src.coadd_eval --split test
+--i-am-in-stage-3 --calib-from results/export_for_plots/coadd_calib_valid.json`.
+
 **Negative result recorded:** weight-space model soup of the same three seeds
 collapses the model (composite 0.3317, FeH<-1 slice 1.35) — independent seeds
 occupy distinct loss basins, and the Student-t tail / xfe-head parameters are not
