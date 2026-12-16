@@ -73,6 +73,7 @@ def run_cannon(args):
                       meta_v["object_group"], sigma=sigma, split="test")
     np.savez(os.path.join(args.cannon_dir, "test_preds.npz"),
              pred=pred, sigma=sigma, true=meta_v["labels"])
+    eh.save(os.path.join(args.cannon_dir, "test_results.json"), res)
     print(eh.format_table(res))
     print(f"[cannon-test] composite={res['overall']['composite']:.4f}", flush=True)
 
@@ -107,6 +108,7 @@ def run_gbdt(args):
                       meta_te["object_group"], sigma=sigma, split="test")
     np.savez(os.path.join(out, "test_preds.npz"), pred=pred, sigma=sigma,
              true=meta_te["labels"])
+    eh.save(os.path.join(out, "test_results.json"), res)
     print(eh.format_table(res))
     print(f"[gbdt-test] composite={res['overall']['composite']:.4f}", flush=True)
 

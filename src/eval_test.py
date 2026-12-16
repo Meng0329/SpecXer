@@ -83,6 +83,8 @@ def main():
                       sigma=sigma, split="test")
     out = a.out or os.path.join(a.run, "test_results.json")
     eh.save(out, res)
+    np.savez(os.path.join(a.run, "test_preds.npz"), pred=pred, sigma=sigma,
+             true=meta["labels"])
     print(eh.format_table(res))
     print(f"[test] rss={psutil.Process().memory_info().rss/2**30:.2f}GB -> {out}")
 
