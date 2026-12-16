@@ -393,13 +393,15 @@ dual-grid, same seed).
 | snrg covariates | 0.2146 | −0.0001 | neutral single-model; calibration/diversity value |
 | repeat-consistency λ | 0.2143 | −0.0004 | neutral single-model; σ_repeat win comes from ensemble |
 | dual-grid (cited) | 0.2150 vs 0.2154 | −0.0004 | neutral vs single-grid |
-| xfe-head | (pending) | | |
+| xfe-head | 0.2146 | −0.0001 | neutral composite AND [X/Fe] residual (0.0688 vs 0.0687); kept for physics interpretability |
 
-Honest summary so far: of the adapted factors, only Student-t NLL shows a clear
-single-model contribution. The snrg covariate, consistency loss and dual-grid are
-within noise individually — their value materializes through ensemble diversity and
-stratified-slice behaviour, which is exactly where the σ_repeat (21.4%) and
-19/19 wins come from.
+Honest summary (5/5 factors): only Student-t NLL shows a clear single-model
+contribution (+0.0021, mostly Teff). The snrg covariate, consistency loss, dual-grid
+and xfe-head are each within noise individually — their value materializes through
+ensemble diversity and stratified-slice behaviour, which is where the σ_repeat
+(21.7%) and 19/19 wins come from. The winning recipe is therefore justified by
+{Student-t + pretraining + ensemble of diverse members incl. mpoor-weighted seeds},
+with the neutral factors kept for physics interpretability at no cost.
 
 ### iter-23 — metal-poor ×3 row weight (KEEP, 0.2141 NEW BEST SINGLE)
 
