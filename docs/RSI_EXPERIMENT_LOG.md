@@ -412,3 +412,24 @@ real win: composite 0.2141 (best single model), FeH<-1 slice 0.5377 (vs 0.5557,
 metal-poor stars are scarce enough that uniform training under-serves them, while
 the weak-line/low-S/N regimes are noise-bound. 10-run ensemble: 0.2082, FeH<-1
 14.8% vs SpecTE (from 14.3%), σ_repeat 0.0671 (21.7%).
+
+## Locked main single model + factor-accumulation chain (2026-12-16, supervisor sign-off)
+
+**Locked recipe (iter23)**: TimeXer patch30 d160 6L + snrg covariates + xfe-head +
+artifact-gate + Student-t NLL + same-star denoising pretrain + repeat-λ 0.05 +
+**feh_weight 3.0** (metal-poor ×3). iter25 (feh_weight 5.0, seed 3) tied it exactly
+(0.2141 vs 0.2141) — locked recipe stays weight 3.0 (conservative, better FeH<-1
+slice 0.5377 vs 0.5395). Three seeds for Stage 3: iter26_mpoor3_s1 / iter23_mpoor3
+(s2) / iter27_mpoor3_s3.
+
+Factor accumulation chain (all in results.tsv, valid composite):
+| step | factor added | composite |
+|---|---|---|
+| SpecTE reproduction (patch230 ViT) | — | 0.2213 |
+| iter05: TimeXer backbone + noise-aug | backbone swap | 0.2211 |
+| iter11: patch30 fine grid | patch granularity | 0.2174 |
+| iter16: + same-star pretrain + consistency | pretraining | 0.2150 |
+| iter23: + metal-poor ×3 row weight | rare-regime | **0.2141** |
+
+(Single-factor leave-one-out at fixed base in the Stage-2 table above: only
+Student-t NLL shows a clear single-model delta, +0.0021 when removed.)
