@@ -159,6 +159,17 @@ label-noise floor: aggregation removes spectral noise, and weak-line error does
 not come from spectral noise. (4) Teff meets the line on the 3-seed mean by
 0.00 K and on seed 1 only (37.84); per-seed 38.05/38.10.
 
+An alternative deployment variant — **input spectrum-level co-addition** (the
+standard survey practice: S/N²-weighted flux average per object, single model,
+one forward pass) — gives test 3-seed 0.1985 (Teff 38.49, logg 0.0613, RV 2.553,
+FeH 0.0292; std_z 1.018–1.035 without any recalibration). It is slightly weaker
+than prediction-level co-addition for Teff because averaging predictions also
+averages out the model's per-spectrum noise, while a co-added spectrum still
+carries residual flux noise. Crucially, weak lines are **unchanged at the
+spectrum level too** (Na 0.206): removing the spectral noise itself does not
+move weak-line error — the sixth and physically strongest confirmation that the
+remaining weak-line error is reference-label noise.
+
 Files: `results/export_for_plots/coadd_test.csv` (all 10 models × both modes),
 `coadd_test_*.json` (full harness output), `coadd_calib_valid.json`,
 `coadd_valid.csv`; reproducible via `python3 -m src.coadd_eval --split test

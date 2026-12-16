@@ -525,3 +525,22 @@ co-add practice but different from per-row benchmark semantics - locked
 per-row table stays primary); sigma_repeat = 0 by construction (degenerate);
 S/N<12 5.6% and [X/Fe] 1.3% still short; weak lines move <=1% under aggregation -
 their error is not spectral noise. Recorded iter-34 keep.
+
+## Spectrum-level co-addition (input-side, 2026-12-16)
+
+Tested the astronomer's standard variant: co-add the FLUX of same-object
+observations (S/N^2 weights) and run the locked single model once per object,
+broadcast back to rows (`src/spectrum_coadd.py`).
+
+- valid, single model: composite 0.1977, **Teff 37.29 / logg 0.0620 /
+  RV 2.667 / FeH 0.0282 — all four absolute lines met with a single model**;
+  calibration survives unchanged (std_z 1.019).
+- test, 3-seed mean: 0.1985, Teff 38.49 (just above the line); prediction-level
+  co-add (37.075) remains the best deployment configuration — averaging
+  predictions also removes per-spectrum model noise, which a co-added input
+  spectrum still carries.
+- SpecTE under the identical rule: valid 0.2018; S/N<12 relative gain 2.2% —
+  the floor holds at the input level as well.
+- Weak lines unchanged (Na 0.2062 vs 0.2086 per-row): the 6th null lever, and
+  the physically strongest one — spectral noise itself is not the weak-line
+  bottleneck. Recorded iter-36 keep.
