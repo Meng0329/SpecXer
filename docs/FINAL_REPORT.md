@@ -137,6 +137,7 @@ Test, 3-seed mean, identical rule for all models (vs SpecTE under the same rule)
 | RV [km/s] | 3.299 | **2.540** | <3.10 **✓ MET** |
 | FeH | 0.0356 | **0.0285** | <0.031 **✓ MET** |
 | 19/19 vs SpecTE | ✓ | ✓ | ✓ |
+| 19/19 vs **all 7 baselines** | ✓ | ✓ (SRSNet 0.2024 … Cannon 0.6458) | ✓ |
 | FeH<-1 | 18.1% | 15.5% (equal protocol) | ≥15% ✓ |
 | calibration std_z | 1.002–1.017 | 1.015–1.039 | [0.90,1.10] ✓ |
 | σ_repeat | 10.7% | 0 by construction | degenerate — see caveat |
