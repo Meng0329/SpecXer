@@ -1,0 +1,9 @@
+model,run,family,pretrain,epochs,batch,lr,n_params,wall_min,peak_rss_gb,vram_gb,valid_composite,test_composite,config
+SpecTE (reproduction),specte_base,torch,none,30,512,0.001,2520358,6.801470911502838,1.5223426818847656,3.6412353515625,0.2213,0.2219,"arch={}, loss=pdpl, noise_aug=None"
+SpecTE + same-star pretrain,specte_pretr_fair,torch,same-star low->high S/N denoising,60,512,0.001,2520358,13.158148137728373,1.5333900451660156,3.6542835235595703,0.2225,0.2219,"arch={}, loss=pdpl, noise_aug=0.05"
+SRSNet (fair 60ep),srsnet_fair,torch,none,60,512,0.001,730799,25.115047856171927,1.420867919921875,5.003100872039795,0.2228,0.2215,"arch={}, loss=pdpl, noise_aug=0.05"
+StarGRUNet (fair 60ep),stargru_fair,torch,none,60,512,0.001,934438,38.10003197987874,1.4319992065429688,15.137316703796387,0.2529,0.253,"arch={}, loss=pdpl, noise_aug=0.05"
+StarNet CNN,starnet_base,torch,none,30,512,0.001,901542,11.649442060788472,1.5410003662109375,6.200204372406006,0.2663,0.2669,"arch={}, loss=pdpl, noise_aug=None"
+Ours (TimeXer locked recipe),iter23_mpoor3,torch,same-star low->high S/N denoising,60,512,0.001,2510529,64.0711377620697,1.4703941345214844,9.306057929992676,0.2141,0.2138,"patch30 d160 depth6, covariates, xfe-head, artifact-gate, student-t, repeat-lambda 0.05, feh-weight 3.0"
+SHBoost-style HistGBDT,gbdt,sklearn,none,-,-,-,-,-,-,-,0.2703,0.269,"HistGradientBoostingRegressor: 256 PCA comps, max_iter 600, lr 0.1, max_leaf_nodes 63, random_state 0 (xgboost unavailable; sklearn substitute, noted)"
+The Cannon,cannon,sklearn,none,-,-,-,-,-,-,-,0.7627,0.7597,"quadratic generative model, Gauss-Newton 8 iters, 256 PCA comps"

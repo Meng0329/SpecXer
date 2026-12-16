@@ -1,0 +1,131 @@
+{
+ "wavelength_grid_available": false,
+ "wavelength_note": "no pixel-wavelength mapping table exists anywhere in dataset/ (manifest.json lists only flux_estimation.npy and estimation_obsid_label.csv as upstream inputs; membership.csv has no wavelength column; transforms.npz holds only PCA/statistics arrays). Spectra are 3450-pixel LAMOST DR-survey flux vectors on a fixed common grid; absolute wavelength solution not provided with the dataset.",
+ "n_pixels": 3450,
+ "upstream_inputs": [
+  {
+   "path": "E:\\SPECTE\\1_Data_download_and_preprocessing\\参数估计参考集\\flux_estimation.npy",
+   "size": 3311765528,
+   "mtime_ns": 1795660549784113600
+  },
+  {
+   "path": "E:\\SPECTE\\1_Data_download_and_preprocessing\\参数估计参考集\\estimation_obsid_label.csv",
+   "size": 74342180,
+   "mtime_ns": 1795659100023876100,
+   "sha256": "e6817f18cebe615a577b05847621997cab180d9a90d6ba2e2f9c66aed2cddb70"
+  }
+ ],
+ "manifest": {
+  "inputs": [
+   {
+    "path": "E:\\SPECTE\\1_Data_download_and_preprocessing\\参数估计参考集\\flux_estimation.npy",
+    "size": 3311765528,
+    "mtime_ns": 1795660549784113600
+   },
+   {
+    "path": "E:\\SPECTE\\1_Data_download_and_preprocessing\\参数估计参考集\\estimation_obsid_label.csv",
+    "size": 74342180,
+    "mtime_ns": 1795659100023876100,
+    "sha256": "e6817f18cebe615a577b05847621997cab180d9a90d6ba2e2f9c66aed2cddb70"
+   }
+  ],
+  "seed": 42,
+  "object_ratios": [
+   0.7,
+   0.2,
+   0.1
+  ],
+  "rows": {
+   "train": 167522,
+   "valid": 48129,
+   "test": 24332
+  },
+  "objects": {
+   "test": 12894,
+   "train": 90239,
+   "valid": 25783
+  },
+  "rejected_rows": 0,
+  "pca_fit_rows": 167522
+ },
+ "membership_fields": [
+  "source_row",
+  "obsid",
+  "uid",
+  "snrg",
+  "ap_ASPCAP_starid",
+  "RV",
+  "Teff[K]",
+  "Logg",
+  "FeH",
+  "CH",
+  "NH",
+  "OH",
+  "NaH",
+  "MgH",
+  "AlH",
+  "SiH",
+  "SH",
+  "KH",
+  "CaH",
+  "TiH",
+  "VH",
+  "CrH",
+  "MnH",
+  "NiH",
+  "object_group",
+  "split"
+ ],
+ "membership_rows": {
+  "train": 167522,
+  "valid": 48129,
+  "test": 24332
+ },
+ "membership_unique_objects": {
+  "train": 90239,
+  "valid": 25783,
+  "test": 12894
+ },
+ "membership_unique_obsid": 239983,
+ "transforms_npz_keys": {
+  "flux_mean": [
+   [
+    3450
+   ],
+   "float32"
+  ],
+  "flux_std": [
+   [
+    3450
+   ],
+   "float32"
+  ],
+  "components": [
+   [
+    256,
+    3450
+   ],
+   "float32"
+  ],
+  "eigenvalues": [
+   [
+    256
+   ],
+   "float64"
+  ]
+ },
+ "rejected_csv": [
+  "source_row,obsid,object_group,nonfinite_flux,nonfinite_labels,nonfinite_snr"
+ ],
+ "file_sha256": {
+  "membership.csv": "b991d94e47aef370f44cbafe62e1d38916c89d5932807a49ddcf82d9f37a8ba5",
+  "transforms.npz": "ed44acc03ed93c2060b92b13f4e1e31823257e776323e91be896fbda1836faa2",
+  "train_flux.npy": "e4f0ffe8a29991afadd8b86267e4ff070ff2f201c4e2e0a6d57fe27085865d64",
+  "valid_flux.npy": "3fae145b09da410c921e4f7ed6d262f2ef3e31bcd1266e7a8e03fc7de1b9972f",
+  "test_flux.npy": "4ddc172782303b240ceecb617fe348a551c42b9980ef388e04b351c46089d22d",
+  "train_pca.npy": "a16e7f23d4e0c5fcb32797d180caf587d4b01288e5800c5c214d0da31a6bbf89",
+  "valid_pca.npy": "f48fe31424542592b14690600e443bd0626610ddfcf35ac6d31fa2f347c47374",
+  "test_pca.npy": "0150600c6fa13c3317822732c703ef81a3187beace98415812444a4ca73349fd"
+ },
+ "split_integrity": "object-level split: object_group sets are disjoint across splits (verified at Stage 0; see DATASET_SUMMARY 4.1)"
+}
