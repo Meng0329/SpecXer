@@ -56,6 +56,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True, help="results/runs/<tag>")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--i-am-in-stage-3", action="store_true",
+                    dest="i_am_in_stage_3",
+                    help="required acknowledgment: test is one-shot, Stage-3 only")
     a = ap.parse_args()
     if not a.i_am_in_stage_3:
         raise SystemExit("refusing: test split is Stage-3 only; pass --i-am-in-stage-3")
