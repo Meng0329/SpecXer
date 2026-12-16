@@ -66,8 +66,8 @@ def main():
             rows_cmp.append({
                 "model": tag, "param": t,
                 "mae": round(pp[t]["mae"], 5),
-                "mu": round(pp[t]["mu"], 5),
-                "sigma": round(pp[t]["sigma"], 5),
+                "bias": round(pp[t]["bias"], 5),
+                "std": round(pp[t]["std"], 5),
                 "sigma_mad": round(pp[t]["sigma_mad"], 5),
             })
         for grp, cuts in d["slices"].items():
@@ -80,9 +80,15 @@ def main():
                 rows_str.append({"model": tag, "slice": f"sigma_repeat:{t}",
                                  "composite": round(v, 5)})
         cal = d.get("calibration", {})
-        for k, v in cal.items():
-            rows_str.append({"model": tag, "slice": f"calib:{k}",
-                             "composite": round(float(v), 5)})
+        pp_cal = cal.get("per_param", {})
+        for t, v in pp_cal.items():
+            for k, x in v.items():
+                rows_str.append({"model": tag, "slice": f"calib:{t}:{k}",
+                                 "composite": round(float(x), 5)})
+        for k in ("mean_std_z", "mean_cov68", "mean_cov95"):
+            if k in cal:
+                rows_str.append({"model": tag, "slice": f"calib_mean:{k}",
+                                 "composite": round(float(cal[k]), 5)})
 
     # non-torch baselines (their results live elsewhere)
     for name, path in [("gbdt", "results/baselines/gbdt/test_results.json"),
@@ -96,8 +102,8 @@ def main():
             for i, t in enumerate(T):
                 rows_cmp.append({"model": "baseline_" + name, "param": t,
                                  "mae": round(pp[t]["mae"], 5),
-                                 "mu": round(pp[t]["mu"], 5),
-                                 "sigma": round(pp[t]["sigma"], 5),
+                                 "bias": round(pp[t]["bias"], 5),
+                                 "std": round(pp[t]["std"], 5),
                                  "sigma_mad": round(pp[t]["sigma_mad"], 5)})
             for grp, cuts in d["slices"].items():
                 for cut, v in cuts.items():

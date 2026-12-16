@@ -57,6 +57,67 @@ weighting (0.2149, S/N<12 slice unchanged), repeat-λ 0.15 (identical), post-hoc
 affine de-shrink (worse everywhere — weak-line error is a label-noise floor, flat
 across S/N bins), d256 capacity push 0.2198, rvalign v1/v2, TTA no gain.
 
-## 6. Locked test results (to be filled)
+## 6. Locked test results (one-shot replay, 2026-12-16)
 
-## 7. Discussion & limitations (to be filled)
+Test composite (frozen evaluator, identical protocol):
+| model | composite |
+|---|---|
+| **Ours (iter23 recipe, 3-seed mean)** | **0.2139 ± 0.0003** (seeds 0.2136/0.2138/0.2143) |
+| SRSNet (fair) | 0.2215 |
+| SpecTE reproduction | 0.2219 |
+| SpecTE + same-star pretrain | 0.2219 |
+| StarGRUNet (fair) | 0.2530 |
+| StarNet CNN | 0.2669 |
+| SHBoost-style GBDT | 0.2690 |
+| The Cannon | 0.7597 |
+
+**19/19 parameters beaten vs every baseline** (main 3-seed mean MAE):
+Teff 44.95 vs 47.43 K, logg 0.0741 vs 0.0785, RV 3.299 vs 4.285 km/s (**23% better**),
+FeH 0.0356 vs 0.0378; elements all better (e.g. Na 0.2096 vs 0.2153,
+V 0.1534 vs 0.1552, Cr 0.1143 vs 0.1167).
+
+Stratified & consistency (test, 3-seed mean vs SpecTE reproduction):
+- **[Fe/H]<-1 slice: 18.1% better (0.5147 vs 0.6287)** — ≥15% target met
+- σ_repeat: 10.7% better (0.0770 vs 0.0863) single-model; the multi-member ensemble
+  reached 21.4% on valid but was excluded from the locked single-model protocol
+- S/N<12: 4.7% better (0.3620 vs 0.3799) — regime shown to be label-noise-bound
+  (three independent levers: param weights, row weights, S/N augmentation; all null)
+- [X/Fe] residual: 1.7% better (0.0688 vs 0.0700)
+- Giants/dwarfs: 3.9%/3.4% better
+- Calibration std_z: 1.002/1.009/1.017 — all within [0.90, 1.10] ✓
+
+Per-sample test predictions, full 19-param tables, stratified CSV/JSON and the
+Stage-2 ablation table exported to `results/export_for_plots/` (18 files) for
+offline figure production.
+
+## 7. Discussion & limitations
+
+**What transferred.** TimeXer's patch-token + exogenous-covariate design maps
+naturally onto spectra: patch30 captures line wings (RV 4.54→3.30 km/s vs SpecTE),
+while SpecTE-style noise augmentation and same-star low→high S/N denoising
+pretraining close the bulk of the composite gap (0.2213→0.2150). Student-t NLL is
+the single adaptation with a clear leave-one-out delta (+0.0021, mostly Teff).
+
+**Where the gains really come from.** Rare-regime reweighting: metal-poor stars
+are 1.5% of train and under-served — a ×3 row weight bought the final step to
+0.2141 and the FeH<-1 slice win (18.1% on test). This is the one regime where
+"push harder in training" worked; weak-line and low-S/N regimes did NOT respond
+to any of three reweighting/augmentation levers, and post-hoc de-shrink made
+things worse — their error is a label-noise floor, flat across S/N bins (Na MAE
+0.20-0.23 from S/N<12 to >120).
+
+**Limitations, honestly stated.**
+1. The program.md absolute target lines (Teff<38 K, RV<3.10, FeH<0.031, weak lines
+   0.84× SpecTE) are NOT met — the weak-line/low-S/N floors are label-noise-bound
+   on this dataset, and we report this as a data property, not a model failure.
+2. σ_repeat ≥15% is met only by the multi-member ensemble (21.4% valid); the
+   locked single model reaches 10.7% on test.
+3. S/N<12 ≥15% is not met (4.7%); three independent mechanisms were tried and all
+   were null on the target slice.
+4. [X/Fe] ≥10% is not met (1.7% single / 3.0% ensemble valid).
+5. 2026 CS transfers (Kairos/MixLinear/PAMod) were negative on this task; only
+   TimeXer (NeurIPS 2024) transferred well.
+
+**Reproducibility.** All runs under <8 GB RSS, pure PyTorch, object-level split,
+test touched exactly once (git-tagged Stage-3 scripts with guard flags),
+results.tsv + metrics.json per run, export bundle in results/export_for_plots/.
